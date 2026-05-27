@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — {{ opening.title }} | Cogito Tech</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030712;--surface:#0d1117;--surface2:#111827;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.05);
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#475569;
+  --primary:#818cf8;--primary-dark:#6366f1;
+  --success:#34d399;--danger:#f87171;--warning:#fbbf24;
+}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+
+/* HEADER */
+.page-header{background:#080d18;border-bottom:1px solid var(--border)}
+.header-inner{max-width:780px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:16px}
+.header-logo{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,#6366f1,#818cf8);
+  border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#fff;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(99,102,241,.35);
+}
+.header-brand{color:#fff;font-size:16px;font-weight:700}
+.header-sub{color:var(--text3);font-size:12px;margin-top:2px}
+
+.job-banner{background:rgba(255,255,255,.02);border-top:1px solid var(--border)}
+.job-banner-inner{max-width:780px;margin:0 auto;padding:16px 24px;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.job-title-big{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.3px;flex:1;min-width:200px}
+.job-tags{display:flex;gap:7px;flex-wrap:wrap;padding-top:2px}
+.jtag{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.jtag-green{background:rgba(52,211,153,.12);color:var(--success)}
+.jtag-blue{background:rgba(129,140,248,.12);color:var(--primary)}
+.jtag-orange{background:rgba(251,191,36,.1);color:var(--warning)}
+.jtag-purple{background:rgba(167,139,250,.12);color:#c4b5fd}
+
+/* CONTAINER */
+.container{max-width:780px;margin:24px auto;padding:0 16px 60px}
+
+/* SECTION CARD */
+.section{background:var(--surface);border-radius:14px;border:1px solid var(--border);margin-bottom:12px;overflow:hidden;transition:border-color .15s}
+.section:focus-within{border-color:rgba(129,140,248,.3);box-shadow:0 0 0 3px rgba(129,140,248,.06)}
+.section-header{
+  padding:14px 20px;border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);
+}
+.section-num{
+  width:26px;height:26px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.section-title-text{font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.6px}
+.section-badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;margin-left:auto}
+.sb-required{background:rgba(248,113,113,.12);color:var(--danger)}
+.sb-optional{background:rgba(255,255,255,.07);color:var(--text3)}
+.sb-conditional{background:rgba(251,191,36,.1);color:var(--warning)}
+
+.section-body{padding:18px 20px}
+
+/* FIELD ROW */
+.field-row{
+  display:grid;grid-template-columns:190px 1fr;align-items:start;
+  gap:10px 18px;padding:12px 0;border-bottom:1px solid var(--border2);
+}
+.field-row:last-child{border-bottom:none;padding-bottom:0}
+.field-row:first-child{padding-top:0}
+
+.field-label{font-size:13px;font-weight:600;color:var(--text2);padding-top:10px;line-height:1.4}
+.field-label .req{color:var(--danger);margin-left:1px}
+.field-hint{font-size:11px;color:var(--text3);margin-top:3px;font-weight:400;line-height:1.4}
+
+.field-input{flex:1}
+.field-input input,
+.field-input select,
+.field-input textarea{
+  width:100%;padding:10px 14px;
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  font-size:14px;color:var(--text);
+  background:rgba(255,255,255,.04);
+  transition:all .15s;
+  font-family:inherit;appearance:none;-webkit-appearance:none;
+}
+.field-input select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;background-color:rgba(255,255,255,.04);
+}
+.field-input select option{background:#1a2035;color:var(--text)}
+.field-input select optgroup{background:#0d1117;color:var(--text3);font-style:normal}
+.field-input input:focus,
+.field-input select:focus,
+.field-input textarea:focus{
+  outline:none;border-color:var(--primary);
+  background:rgba(129,140,248,.06);
+  box-shadow:0 0 0 3px rgba(129,140,248,.1);
+}
+.field-input input::placeholder,
+.field-input textarea::placeholder{color:var(--text3)}
+.field-input input.invalid{border-color:var(--danger);background:rgba(248,113,113,.05)}
+.field-input input.invalid:focus{box-shadow:0 0 0 3px rgba(248,113,113,.1)}
+.validation-msg{font-size:11px;color:var(--danger);margin-top:4px;display:none}
+.validation-msg.visible{display:block}
+
+/* Two-col inside field-input */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.two-col{grid-template-columns:1fr}}
+
+/* Custom checkbox with tick mark */
+.check-wrap{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;user-select:none}
+.check-wrap input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+.cb-box{
+  width:20px;height:20px;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.2);
+  border-radius:5px;background:rgba(255,255,255,.04);
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.check-wrap input[type=checkbox]:checked + .cb-box{
+  background:var(--primary-dark);border-color:var(--primary);
+}
+.check-wrap input[type=checkbox]:checked + .cb-box::after{
+  content:'';display:block;width:5px;height:9px;
+  border:2px solid #fff;border-top:none;border-left:none;
+  transform:rotate(45deg) translateY(-1px);
+}
+.cb-label{font-size:14px;color:var(--text2)}
+
+/* Radio group */
+.radio-group{display:flex;gap:0;flex-wrap:wrap;background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;overflow:hidden;padding:0}
+.radio-item{flex:1;min-width:100px}
+.radio-item input[type=radio]{display:none}
+.radio-item label{
+  display:block;padding:10px 14px;font-size:13px;font-weight:500;color:var(--text3);
+  cursor:pointer;text-align:center;transition:all .12s;border-right:1px solid rgba(255,255,255,.07);
+}
+.radio-item:last-child label{border-right:none}
+.radio-item input[type=radio]:checked + label{
+  background:rgba(129,140,248,.15);color:var(--primary);font-weight:600;
+}
+
+/* Sub-field */
+.sub-field{
+  margin-top:10px;padding:14px 16px;
+  background:rgba(255,255,255,.03);border-radius:9px;
+  border:1px solid var(--border2);display:none;
+}
+.sub-field.visible{display:block}
+.sub-field label{
+  display:block;font-size:11px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;
+}
+.sub-field input,.sub-field select{
+  width:100%;padding:9px 13px;
+  border:1.5px solid rgba(255,255,255,.1);border-radius:8px;
+  font-size:14px;color:var(--text);background:rgba(255,255,255,.04);
+  transition:all .15s;font-family:inherit;appearance:none;-webkit-appearance:none;
+}
+.sub-field input:focus,.sub-field select:focus{
+  outline:none;border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(129,140,248,.1);
+}
+.sub-field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;background-color:rgba(255,255,255,.04);
+}
+.sub-field select option{background:#1a2035;color:var(--text)}
+
+/* Notice period */
+.notice-inline{display:flex;align-items:center;gap:10px}
+.notice-inline input{max-width:120px}
+.notice-inline span{font-size:13px;color:var(--text3);font-weight:500;white-space:nowrap}
+
+/* SUBMIT */
+.submit-section{background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:26px 20px}
+.submit-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.submit-note{font-size:12px;color:var(--text3);line-height:1.6;flex:1;min-width:200px}
+.submit-note strong{color:var(--text2)}
+.btn-submit{
+  background:linear-gradient(135deg,#6366f1,#818cf8);
+  color:#fff;border:none;padding:14px 44px;
+  border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .15s;white-space:nowrap;letter-spacing:.1px;
+  box-shadow:0 4px 16px rgba(99,102,241,.35);
+}
+.btn-submit:hover{
+  background:linear-gradient(135deg,#4f46e5,#6366f1);
+  transform:translateY(-1px);
+  box-shadow:0 8px 24px rgba(99,102,241,.45);
+}
+.btn-submit:active{transform:translateY(0)}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+@media(max-width:600px){
+  .field-row{grid-template-columns:1fr}
+  .field-label{padding-top:0}
+  .header-inner{padding:18px 16px}
+  .submit-inner{flex-direction:column;text-align:center}
+  .btn-submit{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-inner">
+    <div class="header-logo">CT</div>
+    <div>
+      <div class="header-brand">Cogito Tech</div>
+      <div class="header-sub">Job Application Portal</div>
+    </div>
+  </div>
+  <div class="job-banner">
+    <div class="job-banner-inner">
+      <div class="job-title-big">{{ opening.title }}</div>
+      <div class="job-tags">
+        <span class="jtag jtag-green">{{ opening.shift_type|title }} Shift</span>
+        <span class="jtag jtag-blue">{{ opening.location }}</span>
+        <span class="jtag jtag-orange">Join by: {{ opening.joining_deadline }}</span>
+        {% set jtype = opening.job_type if opening.job_type else 'general' %}
+        {% if jtype != 'general' %}
+        <span class="jtag jtag-purple">{{ job_type_labels.get(jtype, jtype) }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<form method="POST" action="/apply/{{ opening.opening_id }}" id="apply-form" onsubmit="return applySubmit(this)" novalidate>
+
+  <!-- 1. PERSONAL INFORMATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title-text">Personal Information</div>
+      <span class="section-badge sb-required">Required</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Full Name<span class="req">*</span>
+          <div class="field-hint">As per Aadhaar card — letters only</div>
+        </div>
+        <div class="field-input">
+          <input type="text" name="name" id="inp-name"
+                 placeholder="e.g. Priya Sharma" required
+                 autocomplete="name"
+                 oninput="sanitizeName(this)"
+                 onblur="validateName(this)">
+          <div class="validation-msg" id="name-err">Name should contain only letters, spaces, dots, or hyphens — no numbers.</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Phone Number<span class="req">*</span>
+          <div class="field-hint">10-digit mobile number</div>
+        </div>
+        <div class="field-input">
+          <input type="tel" name="phone" id="inp-phone"
+                 placeholder="e.g. 9876543210" required
+                 maxlength="10"
+                 oninput="sanitizePhone(this)"
+                 onblur="validatePhone(this)">
+          <div class="validation-msg" id="phone-err">Please enter a valid 10-digit mobile number.</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Email Address
+          <div class="field-hint">Optional, for communication</div>
+        </div>
+        <div class="field-input">
+          <input type="email" name="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Date of Birth</div>
+        <div class="field-input">
+          <input type="date" name="dob" max="{{ '' }}" style="max-width:200px">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Gender</div>
+        <div class="field-input">
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" name="gender" id="g-male" value="Male">
+              <label for="g-male">Male</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="gender" id="g-female" value="Female">
+              <label for="g-female">Female</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="gender" id="g-other" value="Other">
+              <label for="g-other">Other</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. LOCATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title-text">Location Details</div>
+      <span class="section-badge sb-required">Required</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Current City<span class="req">*</span>
+          <div class="field-hint">Start typing to search</div>
+        </div>
+        <div class="field-input">
+          <input type="text" name="current_city" id="inp-city"
+                 list="cities-list" required
+                 placeholder="e.g. Noida, Delhi, Ghaziabad"
+                 autocomplete="off">
+          <datalist id="cities-list">
+            <option value="Delhi">
+            <option value="New Delhi">
+            <option value="Noida">
+            <option value="Greater Noida">
+            <option value="Noida Extension">
+            <option value="Ghaziabad">
+            <option value="Indirapuram">
+            <option value="Vasundhara">
+            <option value="Vaishali">
+            <option value="Raj Nagar Extension">
+            <option value="Crossings Republik">
+            <option value="Faridabad">
+            <option value="Gurugram">
+            <option value="Sonipat">
+            <option value="Bahadurgarh">
+            <option value="Manesar">
+            <option value="Meerut">
+            <option value="Agra">
+            <option value="Lucknow">
+            <option value="Kanpur">
+            <option value="Allahabad">
+            <option value="Varanasi">
+            <option value="Aligarh">
+            <option value="Bareilly">
+            <option value="Mumbai">
+            <option value="Pune">
+            <option value="Nashik">
+            <option value="Nagpur">
+            <option value="Aurangabad">
+            <option value="Thane">
+            <option value="Bangalore">
+            <option value="Mysore">
+            <option value="Chennai">
+            <option value="Coimbatore">
+            <option value="Madurai">
+            <option value="Kolkata">
+            <option value="Howrah">
+            <option value="Hyderabad">
+            <option value="Vijayawada">
+            <option value="Visakhapatnam">
+            <option value="Ahmedabad">
+            <option value="Surat">
+            <option value="Vadodara">
+            <option value="Rajkot">
+            <option value="Jaipur">
+            <option value="Jodhpur">
+            <option value="Kota">
+            <option value="Chandigarh">
+            <option value="Ludhiana">
+            <option value="Amritsar">
+            <option value="Jalandhar">
+            <option value="Bhopal">
+            <option value="Indore">
+            <option value="Gwalior">
+            <option value="Jabalpur">
+            <option value="Patna">
+            <option value="Ranchi">
+            <option value="Dhanbad">
+            <option value="Bhubaneswar">
+            <option value="Raipur">
+            <option value="Guwahati">
+            <option value="Srinagar">
+            <option value="Solapur">
+          </datalist>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Current State<span class="req">*</span></div>
+        <div class="field-input">
+          <select name="current_state" id="inp-state" required>
+            <option value="" disabled selected>Select your state</option>
+            <optgroup label="— NCR / North India —">
+              <option value="Delhi">Delhi (NCR)</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="Jammu and Kashmir">Jammu &amp; Kashmir</option>
+              <option value="Ladakh">Ladakh</option>
+            </optgroup>
+            <optgroup label="— East India —">
+              <option value="West Bengal">West Bengal</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Assam">Assam</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Sikkim">Sikkim</option>
+            </optgroup>
+            <optgroup label="— West India —">
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Goa">Goa</option>
+            </optgroup>
+            <optgroup label="— South India —">
+              <option value="Karnataka">Karnataka</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Kerala">Kerala</option>
+            </optgroup>
+            <optgroup label="— Central India —">
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+            </optgroup>
+            <optgroup label="— Union Territories —">
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Andaman and Nicobar Islands">Andaman &amp; Nicobar</option>
+              <option value="Lakshadweep">Lakshadweep</option>
+              <option value="Dadra and Nagar Haveli">Dadra &amp; Nagar Haveli</option>
+              <option value="Daman and Diu">Daman &amp; Diu</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Locality / Area
+          <div class="field-hint">Optional — helps with location scoring</div>
+        </div>
+        <div class="field-input">
+          <input type="text" name="locality" placeholder="e.g. Sector 59, Indirapuram">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Family in Delhi NCR?</div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="family_in_ncr" id="family_in_ncr" onchange="toggleFamilyCity(this)">
+            <span class="cb-box"></span>
+            <span class="cb-label">Yes, my immediate family lives in Delhi NCR</span>
+          </label>
+          <div class="sub-field" id="family-city-group">
+            <label>Family's City in NCR</label>
+            <input type="text" name="family_city" list="cities-list" placeholder="e.g. Ghaziabad, Delhi, Faridabad">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. EDUCATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title-text">Education</div>
+      <span class="section-badge sb-required">Required</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">Highest Qualification<span class="req">*</span></div>
+        <div class="field-input">
+          <select name="education_level" required>
+            <option value="" disabled selected>Select your highest qualification</option>
+            <option value="10th">10th Pass (SSC / Matric)</option>
+            <option value="12th">12th Pass (HSC / Intermediate)</option>
+            <option value="graduate">Graduate (Any Stream)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Diploma or Certification?
+          <div class="field-hint">Tally, ITI, DCA, MS-CIT etc.</div>
+        </div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="has_diploma_or_certification" id="has_diploma" onchange="toggleDiploma(this)">
+            <span class="cb-box"></span>
+            <span class="cb-label">I have a Diploma or Certification</span>
+          </label>
+          <div class="sub-field" id="diploma-details-group">
+            <label>Diploma / Certification Name</label>
+            <input type="text" name="diploma_details" placeholder="e.g. Tally ERP 9, MS-CIT, DCA, ITI">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Currently Pursuing a Degree?</div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="has_ongoing_degree" id="has_ongoing_degree" onchange="toggleDegree(this)">
+            <span class="cb-box"></span>
+            <span class="cb-label">I am enrolled in an ongoing degree program</span>
+          </label>
+          <div class="sub-field" id="degree-mode-group">
+            <label>Mode of Study</label>
+            <div class="radio-group" style="margin-top:4px">
+              <div class="radio-item">
+                <input type="radio" name="degree_exam_mode" id="dm-online" value="online" checked>
+                <label for="dm-online">Online / Distance</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" name="degree_exam_mode" id="dm-offline" value="offline">
+                <label for="dm-offline">Offline (physical exams)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. COMPUTER SKILLS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title-text">Computer Skills</div>
+      <span class="section-badge sb-required">Required</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Computer Skills<span class="req">*</span>
+          <div class="field-hint">Overall computer proficiency</div>
+        </div>
+        <div class="field-input">
+          <select name="computer_skill_level" required>
+            <option value="" disabled selected>Select your level</option>
+            <option value="none">No computer skills</option>
+            <option value="basic">Basic — can use browser, email, basic typing</option>
+            <option value="confident">Confident — MS Office, data entry, spreadsheets</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Excel / Spreadsheets
+          <div class="field-hint">Google Sheets / MS Excel</div>
+        </div>
+        <div class="field-input">
+          <select name="excel_skill_level">
+            <option value="none">No experience with Excel</option>
+            <option value="basic">Basic — can open, navigate and enter data</option>
+            <option value="proficient">Proficient — formulas, filters, pivot tables</option>
+          </select>
+        </div>
+      </div>
+
+      {% set jtype = opening.job_type if opening.job_type else 'general' %}
+      {% if jtype == 'data_entry' %}
+      <div class="field-row">
+        <div class="field-label">
+          Typing Speed
+          <div class="field-hint">Approximate WPM (words per minute)</div>
+        </div>
+        <div class="field-input">
+          <select name="typing_speed">
+            <option value="">Not sure</option>
+            <option value="below_20">Below 20 WPM</option>
+            <option value="20_30">20–30 WPM</option>
+            <option value="30_45">30–45 WPM</option>
+            <option value="above_45">Above 45 WPM</option>
+          </select>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- 5. JOB-SPECIFIC SECTION (conditional) -->
+  {% if jtype in ('customer_support', 'telecalling') %}
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title-text">Communication &amp; Language</div>
+      <span class="section-badge sb-conditional">Role Specific</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Languages Comfortable In
+          <div class="field-hint">Select all that apply</div>
+        </div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="languages" id="lang-hindi" value="Hindi">
+            <span class="cb-box"></span>
+            <span class="cb-label">Hindi</span>
+          </label>
+          <label class="check-wrap">
+            <input type="checkbox" name="languages" id="lang-english" value="English">
+            <span class="cb-box"></span>
+            <span class="cb-label">English</span>
+          </label>
+          <label class="check-wrap">
+            <input type="checkbox" name="languages" id="lang-other" value="Other regional">
+            <span class="cb-box"></span>
+            <span class="cb-label">Other regional language</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">Can handle English-speaking customers?</div>
+        <div class="field-input">
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" name="english_comfortable" id="ec-yes" value="yes">
+              <label for="ec-yes">Yes, comfortable</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="english_comfortable" id="ec-basic" value="basic">
+              <label for="ec-basic">Basic English only</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="english_comfortable" id="ec-no" value="no">
+              <label for="ec-no">Hindi preferred</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% set section_num = 6 %}
+  {% elif jtype == 'sales' %}
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title-text">Sales &amp; Field Details</div>
+      <span class="section-badge sb-conditional">Role Specific</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">Do you own a vehicle?</div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="owns_vehicle" id="owns_vehicle" onchange="toggleVehicle(this)">
+            <span class="cb-box"></span>
+            <span class="cb-label">Yes, I own a vehicle</span>
+          </label>
+          <div class="sub-field" id="vehicle-type-group">
+            <label>Vehicle Type</label>
+            <select name="vehicle_type">
+              <option value="two_wheeler">Two-Wheeler (bike/scooter)</option>
+              <option value="four_wheeler">Four-Wheeler (car)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% set section_num = 6 %}
+  {% elif jtype == 'team_lead' %}
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title-text">Leadership Experience</div>
+      <span class="section-badge sb-conditional">Role Specific</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Team Management Experience
+          <div class="field-hint">Years managing a team</div>
+        </div>
+        <div class="field-input">
+          <select name="years_experience">
+            <option value="0">No management experience</option>
+            <option value="less_1">Less than 1 year</option>
+            <option value="1_2">1–2 years</option>
+            <option value="2_5">2–5 years</option>
+            <option value="above_5">More than 5 years</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% set section_num = 6 %}
+  {% else %}
+  {% set section_num = 5 %}
+  {% endif %}
+
+  <!-- AVAILABILITY & PREFERENCES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">{% if section_num is defined %}{{ section_num }}{% else %}5{% endif %}</div>
+      <div class="section-title-text">Availability &amp; Preferences</div>
+      <span class="section-badge sb-optional">Optional</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field-row">
+        <div class="field-label">
+          Notice Period
+          <div class="field-hint">How many days before you can join?</div>
+        </div>
+        <div class="field-input">
+          <div class="notice-inline">
+            <input type="number" name="notice_period_days" value="0" min="0" max="180" style="max-width:120px">
+            <span>days &nbsp;(enter 0 if immediately available)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          Rotating Sundays Off
+          <div class="field-hint">Sundays off on rotation basis</div>
+        </div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="comfortable_rotating_sundays" id="rotating_sundays">
+            <span class="cb-box"></span>
+            <span class="cb-label">I am comfortable with rotating Sundays off</span>
+          </label>
+        </div>
+      </div>
+
+      {% set shift = opening.shift_type|lower %}
+      {% if shift == 'night' or shift == 'rotational' %}
+      <div class="field-row">
+        <div class="field-label">
+          Night Shift
+          <div class="field-hint">{{ shift|title }} shift position</div>
+        </div>
+        <div class="field-input">
+          <label class="check-wrap">
+            <input type="checkbox" name="comfortable_night_shift" id="night_shift">
+            <span class="cb-box"></span>
+            <span class="cb-label">I am comfortable working night shifts</span>
+          </label>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <div class="submit-inner">
+      <div class="submit-note">
+        <strong>Ready to submit?</strong> Your information is kept strictly confidential.
+        Our HR team will review your profile and contact you if shortlisted.
+      </div>
+      <button type="submit" class="btn-submit" id="applyBtn">Submit Application</button>
+    </div>
+  </div>
+
+</form>
+</div>
+
+<script>
+function sanitizeName(input) {
+  input.value = input.value.replace(/[0-9]/g, '');
+}
+function validateName(input) {
+  var ok = /^[A-Za-z\s.\-']+$/.test(input.value.trim()) && input.value.trim().length > 0;
+  input.classList.toggle('invalid', !ok && input.value.trim() !== '');
+  document.getElementById('name-err').classList.toggle('visible', !ok && input.value.trim() !== '');
+}
+
+function sanitizePhone(input) {
+  input.value = input.value.replace(/[^0-9]/g, '').slice(0, 10);
+}
+function validatePhone(input) {
+  var ok = /^[6-9][0-9]{9}$/.test(input.value.trim());
+  input.classList.toggle('invalid', !ok && input.value.trim() !== '');
+  document.getElementById('phone-err').classList.toggle('visible', !ok && input.value.trim() !== '');
+}
+
+function toggleFamilyCity(cb) {
+  document.getElementById('family-city-group').classList.toggle('visible', cb.checked);
+}
+function toggleDiploma(cb) {
+  document.getElementById('diploma-details-group').classList.toggle('visible', cb.checked);
+}
+function toggleDegree(cb) {
+  document.getElementById('degree-mode-group').classList.toggle('visible', cb.checked);
+}
+function toggleVehicle(cb) {
+  var el = document.getElementById('vehicle-type-group');
+  if (el) el.classList.toggle('visible', cb.checked);
+}
+
+function applySubmit(form) {
+  var nameInp = document.getElementById('inp-name');
+  if (nameInp) {
+    var nameOk = /^[A-Za-z\s.\-']+$/.test(nameInp.value.trim()) && nameInp.value.trim().length > 0;
+    if (!nameOk) {
+      nameInp.classList.add('invalid');
+      document.getElementById('name-err').classList.add('visible');
+      nameInp.focus();
+      return false;
+    }
+  }
+
+  var phoneInp = document.getElementById('inp-phone');
+  if (phoneInp) {
+    var phoneOk = /^[6-9][0-9]{9}$/.test(phoneInp.value.trim());
+    if (!phoneOk) {
+      phoneInp.classList.add('invalid');
+      document.getElementById('phone-err').classList.add('visible');
+      phoneInp.focus();
+      return false;
+    }
+  }
+
+  var btn = document.getElementById('applyBtn');
+  if (btn.disabled) return false;
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+  return true;
+}
+
+(function() {
+  var dob = document.querySelector('input[name=dob]');
+  if (dob) {
+    var d = new Date();
+    d.setFullYear(d.getFullYear() - 16);
+    dob.max = d.toISOString().split('T')[0];
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.env
+credentials/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+exports/
+*.xlsx
+*.log
+.DS_Store
+cogito.db
+*.db

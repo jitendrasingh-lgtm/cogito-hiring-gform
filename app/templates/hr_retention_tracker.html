@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retention Tracker — Cogito Tech HR</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030712;--surface:#0d1117;--surface2:#111827;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.04);
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#475569;
+  --primary:#818cf8;--primary-dark:#6366f1;
+  --success:#34d399;--danger:#f87171;--warning:#fbbf24;
+}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+
+/* SIDEBAR */
+.sidebar{width:220px;min-width:220px;background:#080d18;min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;border-right:1px solid var(--border)}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:22px 18px 20px;border-bottom:1px solid var(--border)}
+.sb-icon{width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(99,102,241,.35)}
+.sb-title{color:#fff;font-size:14px;font-weight:700}
+.sb-sub{color:var(--text3);font-size:11px}
+.sb-nav{flex:1;padding:12px 8px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500;text-decoration:none;transition:all .15s;margin-bottom:2px}
+.sb-item:hover{background:rgba(129,140,248,.08);color:var(--text)}
+.sb-item.active{background:rgba(129,140,248,.15);color:var(--primary);font-weight:600}
+.sb-divider{height:1px;background:var(--border);margin:8px 8px}
+.sb-bottom{padding:12px 8px 18px;border-top:1px solid var(--border)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:2px}
+.sb-avatar{width:30px;height:30px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-uname{color:var(--text);font-size:13px;font-weight:600}
+.sb-role{color:var(--text3);font-size:11px}
+.sb-signout{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--text2);font-size:13px;text-decoration:none;transition:all .15s}
+.sb-signout:hover{background:rgba(248,113,113,.1);color:var(--danger)}
+
+/* MAIN */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text)}
+.content{padding:20px 28px 48px}
+.section-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px}
+
+/* SILENT RISK BANNER */
+.silent-banner{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);border-radius:12px;padding:16px 20px;margin-bottom:20px}
+.silent-banner h3{color:var(--danger);font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+
+/* TABLE */
+.table-wrap{background:var(--surface);border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:28px}
+table{width:100%;border-collapse:collapse}
+thead tr{background:#080d18}
+th{padding:11px 14px;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border2);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(129,140,248,.04)}
+td{padding:12px 14px;font-size:13px;vertical-align:middle}
+.empty-row td{text-align:center;padding:48px;color:var(--text3);font-size:13px}
+
+/* MESSAGE PILLS */
+.pills-row{display:flex;gap:4px;flex-wrap:wrap}
+.pill{width:28px;height:28px;border-radius:6px;font-size:9px;font-weight:700;cursor:pointer;border:none;transition:all .15s;display:flex;align-items:center;justify-content:center;position:relative}
+.pill-sent{background:rgba(52,211,153,.15);color:var(--success)}
+.pill-pending{background:rgba(251,191,36,.12);color:var(--warning)}
+.pill-failed{background:rgba(248,113,113,.12);color:var(--danger)}
+.pill-grey{background:rgba(255,255,255,.06);color:var(--text3)}
+.pill:hover{transform:scale(1.1)}
+[data-tooltip]{position:relative}
+[data-tooltip]:hover::after{
+  content:attr(data-tooltip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);
+  background:var(--surface2);color:var(--text);border:1px solid var(--border);
+  padding:5px 9px;border-radius:6px;font-size:10px;white-space:nowrap;z-index:100;pointer-events:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+
+/* BUTTONS */
+.btn-sm{padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-resolve{background:rgba(52,211,153,.1);color:var(--success)}
+.btn-resolve:hover{background:rgba(52,211,153,.2)}
+.btn-send{background:rgba(129,140,248,.1);color:var(--primary)}
+.btn-send:hover{background:rgba(129,140,248,.2)}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.legend-item{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}
+.legend-dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-icon">CT</div>
+    <div><div class="sb-title">Cogito Tech</div><div class="sb-sub">HR Platform</div></div>
+  </div>
+  <nav class="sb-nav">
+    <a href="/hr" class="sb-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    {% if role == 'admin' %}
+    <a href="/admin" class="sb-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Admin Panel
+    </a>
+    {% endif %}
+    <div class="sb-divider"></div>
+    <a href="/hr/screening-queue" class="sb-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      Screening Queue
+    </a>
+    <a href="/hr/retention-tracker" class="sb-item active">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Retention Tracker
+    </a>
+    <div class="sb-divider"></div>
+    <a href="/hr/test-email" class="sb-item" target="_blank">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Test Email
+    </a>
+    <a href="/hr/test-llm" class="sb-item" target="_blank">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      Test LLM
+    </a>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">{{ user[0]|upper if user else 'H' }}</div>
+      <div><div class="sb-uname">{{ user }}</div><div class="sb-role">{% if role == 'admin' %}Administrator{% else %}HR Manager{% endif %}</div></div>
+    </div>
+    <a href="/logout" class="sb-signout">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </a>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Retention Tracker</div>
+  </div>
+
+  <div class="content">
+
+    {% if silent_candidates %}
+    <div class="silent-banner">
+      <h3>
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        Silent Risk — {{ silent_candidates|length }} candidate(s) not responding
+      </h3>
+      <div class="table-wrap" style="margin:8px 0 0;background:rgba(0,0,0,.3)">
+        <table>
+          <thead><tr>
+            <th>Candidate</th>
+            <th>Days Silent</th>
+            <th>Protocol Step</th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody>
+            {% for sc in silent_candidates %}
+            <tr>
+              <td>
+                {% set c = candidates_map.get(sc.candidate_id, {}) %}
+                <div style="font-weight:700;color:var(--text)">{{ c.get('name', sc.candidate_id) }}</div>
+                <div style="font-size:11px;color:var(--text3)">{{ c.get('phone','') }}</div>
+              </td>
+              <td>
+                <span style="font-weight:700;color:var(--danger)">{{ sc.days_silent or '—' }}</span>
+                <span style="font-size:11px;color:var(--text3)"> days</span>
+              </td>
+              <td style="color:var(--text2)">Step {{ sc.protocol_step + 1 }} / 4</td>
+              <td>
+                <button class="btn-sm btn-resolve" onclick="resolveCandidate('{{ sc.candidate_id }}')">Mark Resolved</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="section-title">All Hired Candidates — Email Timeline</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Joining Date</th>
+            <th style="min-width:540px">Email Timeline (16 messages)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if retention_candidates %}
+            {% for rc in retention_candidates %}
+            <tr>
+              <td>
+                {% set c = candidates_map.get(rc.candidate_id, {}) %}
+                <div style="font-weight:700;color:var(--text)">{{ rc.candidate_name }}</div>
+                <div style="font-size:11px;color:var(--text3)">{{ rc.candidate_email }}</div>
+              </td>
+              <td style="font-size:12px;color:var(--text3)">
+                {{ rc.first_scheduled[:10] if rc.first_scheduled else '—' }}
+              </td>
+              <td>
+                <div class="pills-row">
+                  {% set timeline = timelines.get(rc.candidate_id, []) %}
+                  {% for msg in timeline %}
+                  <button class="pill
+                    {% if msg.status == 'sent' %}pill-sent
+                    {% elif msg.status == 'failed' %}pill-failed
+                    {% elif msg.status == 'pending' %}pill-pending
+                    {% else %}pill-grey{% endif %}"
+                    data-tooltip="{{ msg.message_key }}: {{ msg.scheduled_at[:10] if msg.scheduled_at else '' }}"
+                    onclick="sendNow({{ msg.id }})">
+                    {{ loop.index }}
+                  </button>
+                  {% endfor %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+          <tr class="empty-row"><td colspan="3">No hired candidates with retention sequences yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:rgba(52,211,153,.3)"></span> Sent</span>
+      <span class="legend-item"><span class="legend-dot" style="background:rgba(251,191,36,.25)"></span> Pending</span>
+      <span class="legend-item"><span class="legend-dot" style="background:rgba(248,113,113,.25)"></span> Failed</span>
+      <span class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,.06)"></span> Not scheduled</span>
+    </div>
+  </div>
+</div>
+
+<script>
+async function sendNow(msgId) {
+  if (!confirm('Send this message now?')) return;
+  try {
+    var r = await fetch('/hr/retention/send/' + msgId, {method:'POST',credentials:'same-origin'});
+    var data = await r.json();
+    if (data.success) {
+      location.reload();
+    } else {
+      alert('Failed to send: ' + (data.error || 'unknown error'));
+    }
+  } catch(e) {
+    alert('Request failed.');
+  }
+}
+
+async function resolveCandidate(candidateId) {
+  if (!confirm('Mark this candidate as resolved?')) return;
+  try {
+    var r = await fetch('/hr/retention/resolve/' + candidateId, {method:'POST',credentials:'same-origin'});
+    var data = await r.json();
+    if (data.success) location.reload();
+  } catch(e) { alert('Request failed.'); }
+}
+</script>
+</body>
+</html>

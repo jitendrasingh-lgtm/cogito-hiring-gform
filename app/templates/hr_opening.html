@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ opening.title }} — Cogito Tech</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030712;--bg2:#0f172a;--surface:#111827;--surface2:#1e293b;--surface3:#334155;
+  --border:rgba(148,163,184,.08);--border2:rgba(148,163,184,.18);
+  --primary:#818cf8;--primary-dark:#6366f1;--primary-glow:rgba(99,102,241,.15);
+  --success:#34d399;--danger:#f87171;--warning:#fbbf24;--info:#38bdf8;
+  --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+  --sbw:230px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sb{width:var(--sbw);min-width:var(--sbw);background:var(--bg2);min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;border-right:1px solid var(--border)}
+.sb-brand{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
+.sb-logo{display:flex;align-items:center;gap:11px}
+.sb-icon{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(99,102,241,.4)}
+.sb-name{color:var(--text);font-size:14px;font-weight:700;letter-spacing:-.2px}
+.sb-sub{color:var(--text3);font-size:11px;margin-top:1px}
+.sb-nav{flex:1;padding:14px 10px}
+.sb-sec{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;padding:8px 10px 4px}
+.sb-a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:var(--text2);font-size:13px;font-weight:500;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.sb-a svg{opacity:.7;flex-shrink:0}
+.sb-a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.sb-a.active{background:var(--primary-glow);color:var(--primary);font-weight:600}
+.sb-a.active svg{opacity:1}
+.sb-div{height:1px;background:var(--border);margin:8px 10px}
+.sb-bot{padding:12px 10px 16px;border-top:1px solid var(--border)}
+.sb-user{display:flex;align-items:center;gap:9px;padding:8px 10px;margin-bottom:4px}
+.sb-av{width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-un{color:var(--text);font-size:13px;font-weight:600}
+.sb-ur{color:var(--text3);font-size:11px}
+.sb-out{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;color:var(--text3);font-size:13px;text-decoration:none;transition:all .15s}
+.sb-out:hover{background:rgba(248,113,113,.08);color:var(--danger)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sbw);flex:1;display:flex;flex-direction:column;min-width:0}
+
+/* ── PAGE HEADER ── */
+.phdr{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 28px 0}
+.bc{font-size:12px;color:var(--text3);margin-bottom:10px}
+.bc a{color:var(--primary);text-decoration:none;font-weight:500}
+.bc a:hover{text-decoration:underline}
+.phdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ptitle{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.t-open{background:rgba(52,211,153,.12);color:var(--success)}
+.t-closed{background:rgba(148,163,184,.1);color:var(--text3)}
+.t-shift{background:rgba(129,140,248,.12);color:var(--primary)}
+.t-loc{background:rgba(251,191,36,.1);color:var(--warning)}
+.t-date{background:rgba(248,113,113,.1);color:var(--danger)}
+.t-grey{background:rgba(100,116,139,.12);color:var(--text3)}
+.btn-copy{background:var(--primary-glow);color:var(--primary);border:1px solid rgba(129,140,248,.25);padding:9px 16px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.btn-copy:hover{background:rgba(99,102,241,.25)}
+.btn-copy.ok{background:rgba(52,211,153,.15);color:var(--success);border-color:rgba(52,211,153,.3)}
+.stats-strip{display:flex;border-top:1px solid var(--border);margin-top:4px}
+.hstat{flex:1;padding:14px 0;text-align:center;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-size:22px;font-weight:800;color:var(--text);line-height:1}
+.hstat-l{font-size:10px;color:var(--text3);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-top:3px}
+
+/* ── FILTER BAR ── */
+.fbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;display:flex;gap:0;overflow-x:auto}
+.fbar::-webkit-scrollbar{display:none}
+.ftab{padding:13px 14px;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:6px}
+.ftab:hover{color:var(--text)}
+.ftab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:700}
+.fc{background:var(--surface2);color:var(--text3);font-size:10px;padding:2px 6px;border-radius:20px;font-weight:700}
+.ftab.active .fc{background:var(--primary-glow);color:var(--primary)}
+
+/* ── TABLE ── */
+.content{padding:24px 28px 60px}
+.table-wrap{background:var(--surface);border-radius:14px;border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg2)}
+th{padding:12px 14px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(129,140,248,.04)}
+td{padding:13px 14px;font-size:13px;vertical-align:middle}
+.saving{opacity:.5}
+.empty-row td{text-align:center;padding:60px;color:var(--text3);font-size:14px}
+
+/* ── RANK ── */
+.rank{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin:auto}
+.r1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1400}
+.r2{background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff}
+.r3{background:linear-gradient(135deg,#cd7f32,#a0522d);color:#fff}
+.rn{background:var(--surface2);color:var(--text3);font-size:10px}
+.rna{color:var(--text3);font-size:12px;text-align:center}
+
+/* ── CANDIDATE ── */
+.cname{font-weight:600;color:var(--text);font-size:13px}
+.cphone{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── SCORE ── */
+.score-btn{background:none;border:none;cursor:pointer;padding:0;text-align:left}
+.score-num{font-size:18px;font-weight:800;line-height:1}
+.sh{color:var(--success)} .sm{color:var(--warning)} .sl{color:var(--danger)}
+.score-bar{height:4px;border-radius:2px;margin-top:5px;background:var(--surface2);overflow:hidden;min-width:70px}
+.sfill{height:100%;border-radius:2px;transition:width .3s}
+.fh{background:var(--success)} .fm{background:var(--warning)} .fl{background:var(--danger)}
+
+/* ── FLAGS ── */
+.flags{display:flex;flex-wrap:wrap;gap:3px}
+.flag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+.fREJECT{background:rgba(248,113,113,.12);color:var(--danger)}
+.fWARN{background:rgba(251,191,36,.1);color:var(--warning)}
+.fINFO{background:rgba(56,189,248,.1);color:var(--info)}
+.fESC{background:rgba(248,113,113,.15);color:#fca5a5}
+.fnone{color:var(--text3);font-size:12px}
+
+/* ── STATUS SELECT ── */
+.status-sel{padding:7px 11px;border:1px solid var(--border2);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:var(--surface2);color:var(--text);min-width:130px;transition:all .15s;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:26px}
+.status-sel:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.status-sel:disabled{opacity:.5;cursor:wait}
+
+/* ── INTERVIEW TOGGLE ── */
+.iv-toggle{background:rgba(129,140,248,.1);color:var(--primary);border:1px solid rgba(129,140,248,.2);padding:6px 11px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.iv-toggle:hover{background:var(--primary-glow)}
+
+/* ── INTERVIEW PANEL ── */
+.iv-panel{padding:20px 22px;background:rgba(15,23,42,.6);border-top:1px solid var(--border)}
+.iv-panel-inner{max-width:740px}
+.iv-dim-row{display:flex;align-items:center;gap:10px;margin:7px 0}
+.iv-dim-label{font-size:12px;color:var(--text2);min-width:170px;font-weight:500}
+.iv-dim-bar-wrap{flex:1;background:var(--surface2);border-radius:4px;height:7px;overflow:hidden}
+.iv-dim-bar{height:100%;border-radius:4px;transition:width .4s}
+.iv-dim-score{font-size:12px;font-weight:700;color:var(--text);min-width:36px;text-align:right}
+
+/* ── SCORE BREAKDOWN MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:28px;width:100%;max-width:470px;box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:16px;font-weight:800;color:var(--text)}
+.modal-x{width:30px;height:30px;background:var(--surface2);border:none;border-radius:8px;cursor:pointer;font-size:16px;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-x:hover{background:var(--surface3);color:var(--danger)}
+.bd-name{font-size:13px;color:var(--text2);margin-bottom:18px}
+.bd-name strong{color:var(--text)}
+.bd-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.bd-row:last-child{border-bottom:none}
+.bd-label{font-size:13px;color:var(--text2);flex:1;font-weight:500}
+.bd-bar-wrap{flex:1;background:var(--surface2);border-radius:4px;height:7px;overflow:hidden}
+.bd-bar{height:100%;border-radius:4px;background:var(--success);transition:width .4s}
+.bd-bar.partial{background:var(--warning)}
+.bd-bar.zero{background:var(--surface3)}
+.bd-score{font-size:13px;font-weight:700;color:var(--text);min-width:44px;text-align:right}
+.bd-max{font-size:11px;color:var(--text3)}
+.bd-total{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:2px solid var(--border2)}
+.bd-total-lbl{font-size:13px;font-weight:700;color:var(--text2)}
+.bd-total-num{font-size:24px;font-weight:800;color:var(--text)}
+.bd-loading{text-align:center;padding:30px;color:var(--text3);font-size:13px}
+.bd-err{text-align:center;padding:20px;color:var(--danger);font-size:13px}
+
+/* ── QUESTION MANAGER ── */
+.qm-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px}
+.qm-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.qm-sub{font-size:12px;color:var(--text3);margin-bottom:20px}
+.qm-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.qm-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;transition:border-color .15s}
+.qm-item:focus-within{border-color:var(--primary)}
+.qm-num{font-size:12px;font-weight:700;color:var(--text3);min-width:22px}
+.qm-input{flex:1;background:none;border:none;color:var(--text);font-size:13px;font-family:inherit;outline:none;padding:3px 0}
+.qm-input::placeholder{color:var(--text3)}
+.qm-del{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;border-radius:5px;transition:all .15s;display:flex;align-items:center}
+.qm-del:hover{background:rgba(248,113,113,.12);color:var(--danger)}
+.btn-add{background:var(--surface2);border:1px dashed var(--border2);color:var(--text3);padding:9px 16px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;width:100%;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-add:hover{border-color:var(--primary);color:var(--primary)}
+.btn-save-q{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border:none;padding:10px 22px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:7px;margin-top:16px}
+.btn-save-q:hover{opacity:.9;transform:translateY(-1px)}
+.btn-save-q:disabled{opacity:.5;cursor:wait;transform:none}
+.qm-notes{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;font-family:inherit;padding:10px 13px;resize:vertical;min-height:80px;outline:none;transition:border-color .15s;margin-top:8px}
+.qm-notes:focus{border-color:var(--primary)}
+.qm-saved{color:var(--success);font-size:12px;margin-left:10px;opacity:0;transition:opacity .3s}
+.qm-saved.show{opacity:1}
+
+/* ── NOTICE BANNER ── */
+.notice-banner{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:13px;color:var(--warning)}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="sb-brand">
+    <div class="sb-logo">
+      <div class="sb-icon">CT</div>
+      <div><div class="sb-name">Cogito Tech</div><div class="sb-sub">HR Platform</div></div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <a href="/hr" class="sb-a">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="/hr/opening/{{ opening.opening_id }}" class="sb-a active">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      This Opening
+    </a>
+    {% if role == 'admin' %}
+    <a href="/admin" class="sb-a">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Admin Panel
+    </a>
+    {% endif %}
+    <div class="sb-div"></div>
+    <a href="/hr/screening-queue" class="sb-a">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      Screening Queue
+    </a>
+    <a href="/hr/retention-tracker" class="sb-a">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Retention Tracker
+    </a>
+    <div class="sb-div"></div>
+    <a href="/hr/test-email" class="sb-a" target="_blank">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Test Email
+    </a>
+    <a href="/hr/test-llm" class="sb-a" target="_blank">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Test LLM
+    </a>
+  </nav>
+  <div class="sb-bot">
+    <div class="sb-user">
+      <div class="sb-av">{{ user[0]|upper if user else 'H' }}</div>
+      <div><div class="sb-un">{{ user }}</div><div class="sb-ur">{% if role=='admin' %}Administrator{% else %}HR Manager{% endif %}</div></div>
+    </div>
+    <a href="/logout" class="sb-out">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </a>
+  </div>
+</aside>
+
+<div class="main">
+  <!-- PAGE HEADER -->
+  <div class="phdr">
+    <div class="bc"><a href="/hr">Dashboard</a> › {{ opening.title }}</div>
+    <div class="phdr-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="ptitle">{{ opening.title }}</div>
+          <span class="tag {% if opening.status=='Open' %}t-open{% else %}t-closed{% endif %}">{{ opening.status }}</span>
+        </div>
+        <div class="tags">
+          <span class="tag t-shift">{{ opening.shift_type|title }} Shift</span>
+          <span class="tag t-loc">{{ opening.location }}</span>
+          <span class="tag t-date">Deadline: {{ opening.joining_deadline }}</span>
+          <span class="tag t-grey">{{ opening.positions }} position(s)</span>
+        </div>
+      </div>
+      <button class="btn-copy" onclick="clip('{{ base_url }}/apply/{{ opening.opening_id }}', this)">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        Copy Application Link
+      </button>
+    </div>
+    <div class="stats-strip">
+      <div class="hstat"><div class="hstat-n">{{ status_counts.all }}</div><div class="hstat-l">Total</div></div>
+      <div class="hstat"><div class="hstat-n">{{ eligible_count }}</div><div class="hstat-l">Eligible</div></div>
+      <div class="hstat"><div class="hstat-n">{{ shortlisted_count }}</div><div class="hstat-l">Shortlisted</div></div>
+      <div class="hstat"><div class="hstat-n">{{ hired_count }}</div><div class="hstat-l">Hired</div></div>
+      <div class="hstat"><div class="hstat-n">{{ status_counts.get('Auto-Rejected',0) }}</div><div class="hstat-l">Auto-Rejected</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="fbar">
+    <a href="?status_filter=all" class="ftab {% if status_filter=='all' %}active{% endif %}">All <span class="fc">{{ status_counts.all }}</span></a>
+    {% for s in status_options %}
+    <a href="?status_filter={{ s }}" class="ftab {% if status_filter==s %}active{% endif %}">{{ s }} <span class="fc">{{ status_counts.get(s,0) }}</span></a>
+    {% endfor %}
+    <a href="?status_filter=Auto-Rejected" class="ftab {% if status_filter=='Auto-Rejected' %}active{% endif %}">Auto-Rejected <span class="fc">{{ status_counts.get('Auto-Rejected',0) }}</span></a>
+    <a href="?status_filter=notice_period" class="ftab {% if status_filter=='notice_period' %}active{% endif %}" style="{% if status_filter!='notice_period' %}color:var(--warning){% endif %}">
+      ⚑ Notice Period <span class="fc" style="{% if notice_period_count > 0 %}background:rgba(251,191,36,.12);color:var(--warning){% endif %}">{{ notice_period_count }}</span>
+    </a>
+  </div>
+
+  <div class="content">
+    <!-- NOTICE PERIOD BANNER -->
+    {% if status_filter == 'notice_period' %}
+    <div class="notice-banner">
+      <strong>Notice Period Conflicts</strong> — These candidates' notice period exceeds the joining deadline. Contact them to discuss early exit or a revised joining date.
+    </div>
+    {% endif %}
+
+    <!-- CANDIDATE TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:46px">Rank</th>
+            <th>Candidate</th>
+            <th>Score <span style="font-weight:400;opacity:.5;font-size:9px">(click)</span></th>
+            <th>Education</th>
+            <th>Location</th>
+            <th>Notice</th>
+            <th>Flags</th>
+            <th>Status</th>
+            <th>Interview</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if candidates %}
+            {% for c in candidates %}
+            <tr id="row-{{ c.row_id }}">
+              <td>
+                {% if c.rank == 1 %}<div class="rank r1">1</div>
+                {% elif c.rank == 2 %}<div class="rank r2">2</div>
+                {% elif c.rank == 3 %}<div class="rank r3">3</div>
+                {% elif c.rank %}<div class="rank rn">{{ c.rank }}</div>
+                {% else %}<div class="rna">—</div>{% endif %}
+              </td>
+              <td>
+                <div class="cname">{{ c.name }}</div>
+                <div class="cphone">{{ c.phone }}</div>
+              </td>
+              <td>
+                {% set score = c.final_score|int %}
+                <button class="score-btn" onclick="showBreakdown('{{ c.row_id }}','{{ c.name|e }}')">
+                  <div class="score-num {% if score >= 80 %}sh{% elif score >= 50 %}sm{% else %}sl{% endif %}">{{ score }}</div>
+                  <div class="score-bar"><div class="sfill {% if score >= 80 %}fh{% elif score >= 50 %}fm{% else %}fl{% endif %}" style="width:{{ [score,100]|min }}%"></div></div>
+                </button>
+              </td>
+              <td style="text-transform:capitalize;color:var(--text2);font-size:12px">{{ c.education_level or '—' }}</td>
+              <td>
+                <div style="font-weight:500;font-size:12px;color:var(--text)">{{ c.current_city }}</div>
+                <div style="font-size:11px;color:var(--text3)">{{ c.current_state }}</div>
+              </td>
+              <td style="font-size:12px;color:var(--text2)">
+                {{ c.notice_period_days or 0 }}d
+                {% if c.flags_raw and 'NOTICE_PERIOD_EXCEEDED' in c.flags_raw %}
+                  <div style="color:var(--warning);font-size:10px;font-weight:700;margin-top:2px">exceeds deadline</div>
+                {% endif %}
+              </td>
+              <td>
+                {% set flag_list = c.flags_raw.split('|') if c.flags_raw else [] %}
+                {% set real_flags = flag_list | select | list %}
+                {% if real_flags %}
+                  <div class="flags">
+                    {% for f in real_flags %}
+                      {% if 'REJECT' in f %}<span class="flag fREJECT">{{ f }}</span>
+                      {% elif 'ESCALATE' in f or 'MULTIPLE' in f %}<span class="flag fESC">{{ f }}</span>
+                      {% elif 'RISK' in f or 'CONFLICT' in f or 'OFFLINE' in f %}<span class="flag fWARN">{{ f }}</span>
+                      {% else %}<span class="flag fINFO">{{ f }}</span>{% endif %}
+                    {% endfor %}
+                  </div>
+                {% else %}<span class="fnone">—</span>{% endif %}
+              </td>
+              <td>
+                <select class="status-sel" id="sel-{{ c.row_id }}"
+                        onchange="updateStatus('{{ c.row_id }}', this.value, this)"
+                        data-current="{{ c.status }}">
+                  {% for s in status_options %}
+                  <option value="{{ s }}" {% if c.status == s %}selected{% endif %}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td>
+                <button class="iv-toggle" onclick="toggleIV('{{ c.row_id }}')">View Details ▾</button>
+              </td>
+            </tr>
+            <tr id="iv-row-{{ c.row_id }}" style="display:none">
+              <td colspan="9" id="iv-panel-{{ c.row_id }}" style="padding:0">
+                <div class="iv-panel">
+                  <div class="iv-panel-inner" id="iv-content-{{ c.row_id }}">
+                    <div style="color:var(--text3);font-size:13px">Loading...</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr class="empty-row"><td colspan="9">No candidates match this filter.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CUSTOM QUESTIONS MANAGER -->
+    <div style="margin-top:32px">
+      <div class="qm-card">
+        <div class="qm-title">Voice Interview Questions</div>
+        <div class="qm-sub">These questions are asked during the voice interview for this opening. Edit, reorder, or add questions. Minimum 3 required.</div>
+        <div class="qm-list" id="q-list">
+          {% for q in interview_questions %}
+          <div class="qm-item">
+            <span class="qm-num">{{ loop.index }}</span>
+            <input class="qm-input" type="text" value="{{ q|e }}" placeholder="Enter question...">
+            <button class="qm-del" onclick="removeQ(this)" title="Remove">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+        <button class="btn-add" onclick="addQ()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 4v16m8-8H4"/></svg>
+          Add Question
+        </button>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+          <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:4px">Screening Chat Custom Notes <span style="font-size:11px;font-weight:400;color:var(--text3)">(optional — HR notes for the AI screening bot)</span></div>
+          <textarea class="qm-notes" id="sc-notes" placeholder="e.g. This role requires fast typing speed — ask specifically about WPM. Candidate must have night shift availability.">{{ screening_notes }}</textarea>
+        </div>
+        <div style="display:flex;align-items:center">
+          <button class="btn-save-q" id="save-q-btn" onclick="saveQuestions()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+            Save Questions
+          </button>
+          <span class="qm-saved" id="save-msg">Saved!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE BREAKDOWN MODAL -->
+<div class="overlay" id="bd-modal" onclick="if(event.target===this)document.getElementById('bd-modal').classList.remove('open')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Score Breakdown</div>
+      <button class="modal-x" onclick="document.getElementById('bd-modal').classList.remove('open')">×</button>
+    </div>
+    <div id="bd-content"><div class="bd-loading">Loading…</div></div>
+  </div>
+</div>
+
+<script>
+var HR_USER = "{{ user }}";
+var BASE = "{{ base_url }}";
+var OPEN_ID = "{{ opening.opening_id }}";
+
+/* ── Clipboard ── */
+function clip(text, btn) {
+  var orig = btn.innerHTML;
+  function done(ok) {
+    btn.innerHTML = ok ? '✓ Copied' : '✗ Failed';
+    btn.classList.toggle('ok', ok);
+    setTimeout(function(){ btn.innerHTML = orig; btn.classList.remove('ok'); }, 2000);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(text, done); });
+  } else { fallback(text, done); }
+}
+function fallback(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;width:1px;height:1px';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); done(true); } catch(e) { done(false); }
+  document.body.removeChild(ta);
+}
+
+/* ── Status Update ── */
+async function updateStatus(rowId, newStatus, sel) {
+  var prev = sel.dataset.current;
+  sel.disabled = true;
+  var row = document.getElementById('row-' + rowId);
+  row.classList.add('saving');
+  try {
+    var r = await fetch('/hr/candidate/' + rowId + '/status', {
+      method: 'POST', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: newStatus, changed_by: HR_USER, note: ''})
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    sel.dataset.current = newStatus;
+    row.style.transition = 'background .3s';
+    row.style.background = 'rgba(52,211,153,.06)';
+    setTimeout(function(){ row.style.background = ''; }, 1500);
+  } catch(e) {
+    alert('Status update failed. Please try again.');
+    sel.value = prev;
+  }
+  row.classList.remove('saving');
+  sel.disabled = false;
+}
+
+/* ── Interview Panel ── */
+var _ivLoaded = {};
+
+async function toggleIV(rowId) {
+  var row = document.getElementById('iv-row-' + rowId);
+  var isHidden = row.style.display === 'none';
+  row.style.display = isHidden ? '' : 'none';
+  if (isHidden && !_ivLoaded[rowId]) {
+    _ivLoaded[rowId] = true;
+    await loadIV(rowId);
+  }
+}
+
+async function loadIV(rowId) {
+  var el = document.getElementById('iv-content-' + rowId);
+  try {
+    var r = await fetch('/hr/candidate/' + rowId + '/interview', {credentials:'same-origin'});
+    var d = await r.json();
+    var html = '';
+
+    // ── Screening section ──
+    var sc = d.screening;
+    if (sc) {
+      var scColor = sc.status==='passed'?'var(--success)':sc.status==='failed'?'var(--danger)':'var(--warning)';
+      var scLabel = sc.status==='passed'?'Screening Passed':sc.status==='failed'?'Screening Failed':sc.status==='active'?'Screening In Progress':'Screening: '+sc.status;
+      html += '<div style="margin-bottom:18px;padding:14px 16px;background:rgba(15,23,42,.5);border:1px solid var(--border);border-radius:10px">';
+      html += '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">';
+      html += '<span style="background:rgba(0,0,0,.3);border:1px solid '+scColor+';color:'+scColor+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px">'+scLabel+'</span>';
+      if (sc.score) html += '<span style="font-size:13px;color:var(--text2)">Score: <strong style="color:var(--text)">'+sc.score+'</strong></span>';
+      if (sc.flags && sc.flags.length) {
+        sc.flags.forEach(function(f){
+          html += '<span style="background:rgba(251,191,36,.1);color:var(--warning);font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600">'+f+'</span>';
+        });
+      }
+      html += '</div>';
+      if (sc.summary) html += '<div style="font-size:13px;color:var(--text2);margin-bottom:10px"><span style="color:var(--text3);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">AI Summary </span>'+sc.summary+'</div>';
+
+      var conv = sc.conversation || [];
+      if (conv.length > 0) {
+        html += '<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Chat Transcript</div>';
+        html += '<div style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px">';
+        conv.forEach(function(m) {
+          var isHR = m.role === 'assistant';
+          var bg = isHR ? 'rgba(99,102,241,.12)' : 'rgba(52,211,153,.08)';
+          var bord = isHR ? 'rgba(99,102,241,.25)' : 'rgba(52,211,153,.2)';
+          var lc = isHR ? 'var(--primary)' : 'var(--success)';
+          var label = isHR ? 'HR Bot' : 'Candidate';
+          html += '<div style="padding:8px 12px;background:'+bg+';border:1px solid '+bord+';border-radius:8px">';
+          html += '<div style="font-size:10px;font-weight:700;color:'+lc+';margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">'+label+'</div>';
+          html += '<div style="font-size:13px;color:var(--text);line-height:1.6">'+(m.content||'').replace(/\n/g,'<br>')+'</div>';
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    if (!d.has_interview) {
+      html += '<div style="padding:16px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);border-radius:10px">';
+      html += '<div style="font-weight:700;color:var(--warning);margin-bottom:6px;font-size:13px">No voice interview session yet</div>';
+      html += '<div style="font-size:13px;color:var(--text2);margin-bottom:14px">Create a session to get a link you can send to the candidate.</div>';
+      html += '<button onclick="createInterview(\''+rowId+'\')" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border:none;padding:9px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">Create Interview Session</button>';
+      html += '<span id="iv-create-msg-'+rowId+'" style="margin-left:12px;font-size:13px;color:var(--text2)"></span>';
+      html += '</div>';
+      el.innerHTML = html;
+      return;
+    }
+
+    var ivStatus = d.interview_status || '';
+    if (ivStatus !== 'completed') {
+      var ivLink = BASE + '/interview/' + d.interview_session_id;
+      html += '<div style="padding:14px 16px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.15);border-radius:10px">';
+      html += '<div style="font-weight:700;color:var(--info);margin-bottom:6px;font-size:13px">Interview In Progress</div>';
+      html += '<div style="font-size:13px;color:var(--text2);margin-bottom:8px">Candidate has not completed the interview yet.</div>';
+      html += '<div style="font-size:12px;color:var(--text3)">Link: <a href="'+ivLink+'" target="_blank" style="color:var(--primary)">'+ivLink+'</a></div>';
+      html += '</div>';
+      el.innerHTML = html;
+      return;
+    }
+
+    // Interview completed
+    var rec = d.recommendation || '';
+    var recC = rec==='Shortlist'?'var(--success)':rec==='Review'?'var(--warning)':'var(--danger)';
+    html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">';
+    html += '<span style="background:rgba(0,0,0,.3);border:1px solid '+recC+';color:'+recC+';font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px">Interview: '+(rec||'Pending')+'</span>';
+    if (d.completed_at) html += '<span style="font-size:12px;color:var(--text3)">Completed: '+d.completed_at+'</span>';
+    html += '</div>';
+    if (d.summary) html += '<div style="font-size:13px;color:var(--text2);margin-bottom:14px"><strong style="color:var(--text3)">AI Assessment: </strong>'+d.summary+'</div>';
+
+    // Dimension bars
+    var dims = d.dimension_scores || {};
+    var dimLabels = {computer_basics:'Computer Basics',communication_clarity:'Communication',job_fit_awareness:'Job Fit Awareness',commitment_signal:'Commitment Signal',attitude_positivity:'Attitude'};
+    html += '<div style="margin-bottom:16px;padding:14px 16px;background:rgba(15,23,42,.4);border:1px solid var(--border);border-radius:10px">';
+    html += '<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px">Interview Dimensions</div>';
+    Object.keys(dimLabels).forEach(function(k) {
+      var score = dims[k] || 0;
+      var pct = score * 10;
+      var bc = score>=7?'var(--success)':score>=4?'var(--warning)':'var(--danger)';
+      html += '<div class="iv-dim-row"><div class="iv-dim-label">'+dimLabels[k]+'</div>';
+      html += '<div class="iv-dim-bar-wrap"><div class="iv-dim-bar" style="width:'+pct+'%;background:'+bc+'"></div></div>';
+      html += '<div class="iv-dim-score">'+score+'/10</div></div>';
+    });
+    html += '</div>';
+
+    // Formula
+    html += '<div style="font-size:12px;color:var(--text3);background:var(--surface2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-family:monospace">';
+    html += 'Combined = (Form <strong style="color:var(--text)">'+d.form_score.toFixed(1)+'</strong> × 0.40) + (Screening <strong style="color:var(--text)">'+d.screening_score.toFixed(1)+'</strong> × 0.20) + (Interview <strong style="color:var(--text)">'+d.video_score.toFixed(1)+'</strong> × 0.40) = <strong style="color:var(--primary);font-size:15px">'+d.combined_score.toFixed(1)+'</strong> / 100';
+    html += '</div>';
+
+    // Q&A
+    var answers = d.answers || [];
+    if (answers.length > 0) {
+      html += '<div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px">Voice Interview Q&A</div>';
+      answers.forEach(function(a, i) {
+        var sig = a.signal || 'neutral';
+        var sigC = sig==='strong_positive'?'var(--success)':sig==='positive'?'var(--info)':sig==='concerning'?'var(--warning)':sig==='red_flag'?'var(--danger)':'var(--text3)';
+        html += '<div style="margin-bottom:10px;padding:12px 14px;background:rgba(15,23,42,.5);border-left:3px solid '+sigC+';border-radius:0 8px 8px 0;border:1px solid var(--border);border-left:3px solid '+sigC+'">';
+        html += '<div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px">Q'+(i+1)+': '+(a.question||'')+'</div>';
+        html += '<div style="font-size:13px;color:var(--text);line-height:1.6;margin-bottom:7px">'+(a.transcript||'(no audio captured)')+'</div>';
+        html += '<span style="background:rgba(0,0,0,.3);border:1px solid '+sigC+';color:'+sigC+';font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">'+(a.score||0)+'/10 — '+sig.replace(/_/g,' ')+'</span>';
+        if (a.note) html += ' <span style="font-size:11px;color:var(--text3);margin-left:6px">'+a.note+'</span>';
+        html += '</div>';
+      });
+    }
+
+    el.innerHTML = html;
+  } catch(e) {
+    el.innerHTML = '<div style="color:var(--danger);font-size:13px;padding:8px">Error loading data: ' + e.message + '</div>';
+  }
+}
+
+async function createInterview(rowId) {
+  var msg = document.getElementById('iv-create-msg-' + rowId);
+  var btn = event.target.closest('button');
+  btn.disabled = true;
+  btn.textContent = 'Creating...';
+  try {
+    var r = await fetch('/hr/candidate/' + rowId + '/create-interview', {method:'POST', credentials:'same-origin'});
+    var d = await r.json();
+    if (d.interview_link) {
+      msg.innerHTML = 'Done! <a href="' + d.interview_link + '" target="_blank" style="color:var(--primary)">' + d.interview_link + '</a> <button onclick="navigator.clipboard.writeText(\''+d.interview_link+'\').then(()=>this.textContent=\'Copied!\')" style="font-size:11px;padding:2px 8px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--text2);cursor:pointer;margin-left:6px">Copy</button>';
+      _ivLoaded[rowId] = false;
+    } else {
+      msg.textContent = 'Error: ' + (d.error || 'Unknown');
+    }
+  } catch(e) {
+    msg.textContent = 'Failed: ' + e.message;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Create Interview Session';
+}
+
+/* ── Score Breakdown ── */
+var BD_LABELS = {
+  education_score:{label:'Education',max:25},
+  location_score:{label:'Location',max:20},
+  computer_score:{label:'Computer Skills',max:20},
+  sunday_score:{label:'Rotating Sundays',max:15},
+  excel_score:{label:'Excel Skills',max:10},
+  diploma_score:{label:'Diploma/Cert',max:5},
+  night_score:{label:'Night Shift',max:10},
+};
+
+async function showBreakdown(rowId, name) {
+  document.getElementById('bd-modal').classList.add('open');
+  document.getElementById('bd-content').innerHTML = '<div class="bd-loading">Loading…</div>';
+  try {
+    var r = await fetch('/hr/candidate/' + rowId + '/breakdown', {credentials:'same-origin'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var bd = await r.json();
+    var html = '<div class="bd-name">Candidate: <strong>' + name + '</strong></div>';
+    var total = 0;
+    Object.keys(BD_LABELS).forEach(function(k) {
+      var info = BD_LABELS[k];
+      var val = bd[k] || 0;
+      total += val;
+      var pct = info.max > 0 ? Math.min((val / info.max) * 100, 100) : 0;
+      var cls = val === 0 ? 'zero' : (val < info.max * 0.5 ? 'partial' : '');
+      html += '<div class="bd-row">';
+      html += '<div class="bd-label">' + info.label + '</div>';
+      html += '<div class="bd-bar-wrap"><div class="bd-bar ' + cls + '" style="width:' + pct + '%"></div></div>';
+      html += '<div class="bd-score">' + val + ' <span class="bd-max">/ ' + info.max + '</span></div>';
+      html += '</div>';
+    });
+    html += '<div class="bd-total"><div class="bd-total-lbl">Total Score</div><div class="bd-total-num">' + Math.round(total) + '</div></div>';
+    document.getElementById('bd-content').innerHTML = html;
+  } catch(e) {
+    document.getElementById('bd-content').innerHTML = '<div class="bd-err">Could not load breakdown.</div>';
+  }
+}
+
+/* ── Question Manager ── */
+function renumberQ() {
+  document.querySelectorAll('#q-list .qm-item').forEach(function(item, i) {
+    item.querySelector('.qm-num').textContent = i + 1;
+  });
+}
+function removeQ(btn) {
+  btn.closest('.qm-item').remove();
+  renumberQ();
+}
+function addQ() {
+  var list = document.getElementById('q-list');
+  var n = list.children.length + 1;
+  var div = document.createElement('div');
+  div.className = 'qm-item';
+  div.innerHTML = '<span class="qm-num">' + n + '</span><input class="qm-input" type="text" placeholder="Enter question..." autofocus><button class="qm-del" onclick="removeQ(this)" title="Remove"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg></button>';
+  list.appendChild(div);
+  div.querySelector('input').focus();
+}
+async function saveQuestions() {
+  var btn = document.getElementById('save-q-btn');
+  var msg = document.getElementById('save-msg');
+  var questions = [];
+  document.querySelectorAll('#q-list .qm-input').forEach(function(inp) {
+    if (inp.value.trim()) questions.push(inp.value.trim());
+  });
+  var notes = document.getElementById('sc-notes').value.trim();
+  if (questions.length < 3) {
+    alert('Please add at least 3 questions.');
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try {
+    var r = await fetch('/hr/opening/' + OPEN_ID + '/questions', {
+      method: 'POST', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({questions: questions, screening_notes: notes})
+    });
+    var d = await r.json();
+    if (d.success) {
+      msg.classList.add('show');
+      setTimeout(function(){ msg.classList.remove('show'); }, 2500);
+      renumberQ();
+    }
+  } catch(e) {
+    alert('Failed to save: ' + e.message);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Save Questions';
+}
+</script>
+</body>
+</html>

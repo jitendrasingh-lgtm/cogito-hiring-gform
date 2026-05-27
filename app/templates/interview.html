@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{{ company }} — Voice Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#030712;
+  color:#f1f5f9;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+.header{
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  border-bottom:1px solid rgba(148,163,184,0.07);
+  background:#030712;
+  position:relative;
+  z-index:5;
+}
+.header-info{}
+.header-title{
+  font-size:14px;
+  font-weight:700;
+  color:#f1f5f9;
+  letter-spacing:-.2px;
+}
+.header-sub{
+  font-size:12px;
+  color:#818cf8;
+  font-weight:600;
+  margin-top:2px;
+}
+.progress{
+  font-size:12px;
+  color:#64748b;
+  font-weight:600;
+  background:#111827;
+  border:1px solid rgba(148,163,184,0.1);
+  padding:5px 12px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+/* ── CIRCLE WRAP ─────────────────────────────────── */
+.circle-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  gap:24px;
+  padding:20px;
+}
+
+/* ── CIRCLE ──────────────────────────────────────── */
+.circle{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  transition:background .4s ease, box-shadow .4s ease;
+}
+
+.circle-inner{
+  width:136px;
+  height:136px;
+  border-radius:50%;
+  background:rgba(15,23,42,0.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+  position:relative;
+}
+.circle-icon{font-size:46px;line-height:1}
+
+/* Shared ring pseudo-element */
+.circle::before,
+.circle::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+}
+
+/* ── IDLE ─────────────────────────────────────────── */
+.circle-idle{
+  background:radial-gradient(circle at center,rgba(100,116,139,0.25) 0%,rgba(100,116,139,0.06) 70%);
+  box-shadow:0 0 0 1px rgba(100,116,139,0.2);
+}
+.circle-idle::after{
+  width:200px;height:200px;
+  border:2px solid rgba(100,116,139,0.25);
+  animation:ring-idle 2.8s ease-in-out infinite;
+}
+.circle-idle::before{
+  width:220px;height:220px;
+  border:1px solid rgba(100,116,139,0.1);
+  animation:ring-idle 2.8s ease-in-out infinite .4s;
+}
+
+/* ── SPEAKING ─────────────────────────────────────── */
+.circle-speaking{
+  background:radial-gradient(circle at center,rgba(99,102,241,0.35) 0%,rgba(99,102,241,0.08) 70%);
+  box-shadow:0 0 40px rgba(99,102,241,0.25), 0 0 0 1px rgba(99,102,241,0.3);
+}
+.circle-speaking::after{
+  width:200px;height:200px;
+  border:2px solid rgba(129,140,248,0.5);
+  animation:ring-speaking 1.1s ease-in-out infinite;
+}
+.circle-speaking::before{
+  width:230px;height:230px;
+  border:1px solid rgba(129,140,248,0.2);
+  animation:ring-speaking 1.1s ease-in-out infinite .25s;
+}
+
+/* ── RECORDING ────────────────────────────────────── */
+.circle-recording{
+  background:radial-gradient(circle at center,rgba(248,113,113,0.35) 0%,rgba(248,113,113,0.08) 70%);
+  box-shadow:0 0 40px rgba(248,113,113,0.25), 0 0 0 1px rgba(248,113,113,0.35);
+}
+.circle-recording::after{
+  width:200px;height:200px;
+  border:2px solid rgba(248,113,113,0.6);
+  animation:ring-recording 0.75s ease-in-out infinite;
+}
+.circle-recording::before{
+  width:230px;height:230px;
+  border:1px solid rgba(248,113,113,0.2);
+  animation:ring-recording 0.75s ease-in-out infinite .15s;
+}
+
+/* ── THINKING ─────────────────────────────────────── */
+.circle-thinking{
+  background:radial-gradient(circle at center,rgba(251,191,36,0.3) 0%,rgba(251,191,36,0.07) 70%);
+  box-shadow:0 0 40px rgba(251,191,36,0.2), 0 0 0 1px rgba(251,191,36,0.25);
+}
+.circle-thinking::after{
+  width:200px;height:200px;
+  border:2px solid rgba(251,191,36,0.5);
+  animation:ring-thinking 1.6s ease-in-out infinite;
+}
+.circle-thinking::before{
+  width:230px;height:230px;
+  border:1px solid rgba(251,191,36,0.15);
+  animation:ring-thinking 1.6s ease-in-out infinite .3s;
+}
+
+@keyframes ring-idle{
+  0%,100%{transform:scale(1);opacity:.4}
+  50%{transform:scale(1.06);opacity:.8}
+}
+@keyframes ring-speaking{
+  0%,100%{transform:scale(1);opacity:.5}
+  50%{transform:scale(1.1);opacity:1}
+}
+@keyframes ring-recording{
+  0%,100%{transform:scale(1);opacity:.6}
+  50%{transform:scale(1.14);opacity:1}
+}
+@keyframes ring-thinking{
+  0%,100%{transform:scale(1);opacity:.4}
+  50%{transform:scale(1.08);opacity:.9}
+}
+
+/* ── STATUS TEXT ─────────────────────────────────── */
+.status-text{
+  font-size:15px;
+  color:#94a3b8;
+  text-align:center;
+  min-height:22px;
+  padding:0 20px;
+  font-weight:500;
+  letter-spacing:-.1px;
+}
+
+/* ── QUESTION CARD ───────────────────────────────── */
+.question-card{
+  background:#111827;
+  border:1px solid rgba(148,163,184,0.1);
+  border-radius:16px;
+  padding:16px 20px;
+  width:100%;
+  font-size:14px;
+  color:#e2e8f0;
+  line-height:1.7;
+  min-height:60px;
+  display:none;
+  text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+.question-card.visible{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.question-num{
+  font-size:11px;
+  color:#818cf8;
+  margin-bottom:8px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  font-weight:600;
+}
+
+/* ── MIC BUTTON ──────────────────────────────────── */
+.mic-wrap{
+  padding:20px 20px 28px;
+  display:flex;
+  justify-content:center;
+  flex-shrink:0;
+}
+.mic-btn{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#dc2626,#f87171);
+  border:none;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  transition:box-shadow .2s, transform .15s;
+  box-shadow:0 4px 24px rgba(248,113,113,0.4);
+}
+.mic-btn.visible{display:flex;animation:popIn .25s ease both}
+@keyframes popIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.mic-btn:hover{
+  box-shadow:0 6px 32px rgba(248,113,113,0.55);
+  transform:translateY(-2px);
+}
+.mic-btn:active{transform:scale(.95)}
+.mic-btn svg{width:28px;height:28px;fill:#fff}
+
+/* ── OVERLAYS ────────────────────────────────────── */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#030712;
+  padding:36px 28px;
+  text-align:center;
+  max-width:480px;
+  margin:0 auto;
+}
+.overlay.hidden{display:none}
+
+/* Start overlay */
+.start-brand{
+  font-size:13px;
+  font-weight:700;
+  color:#818cf8;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+
+.start-avatar{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(129,140,248,0.1));
+  border:2px solid rgba(129,140,248,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+  margin:0 auto 20px;
+  box-shadow:0 0 32px rgba(99,102,241,0.2);
+}
+
+.start-title{
+  font-size:26px;
+  font-weight:800;
+  color:#f1f5f9;
+  margin-bottom:6px;
+  letter-spacing:-.5px;
+}
+.start-name{
+  font-size:20px;
+  font-weight:700;
+  color:#818cf8;
+  margin-bottom:24px;
+}
+.start-desc{
+  font-size:14px;
+  color:#64748b;
+  line-height:1.8;
+  max-width:320px;
+  margin-bottom:36px;
+}
+
+.start-btn{
+  background:linear-gradient(135deg,#6366f1,#818cf8);
+  color:#fff;
+  border:none;
+  font-family:inherit;
+  padding:16px 44px;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  letter-spacing:-.1px;
+  box-shadow:0 4px 24px rgba(99,102,241,0.4);
+  transition:box-shadow .2s, transform .15s;
+}
+.start-btn:hover{
+  box-shadow:0 8px 32px rgba(99,102,241,0.55);
+  transform:translateY(-2px);
+}
+.start-btn:active{transform:scale(.98)}
+
+/* Done overlay */
+.done-icon{
+  font-size:68px;
+  margin-bottom:20px;
+  display:block;
+  animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes pop{
+  0%{transform:scale(0);opacity:0}
+  70%{transform:scale(1.12)}
+  100%{transform:scale(1);opacity:1}
+}
+.done-ring{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  border:2px solid rgba(52,211,153,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  background:rgba(52,211,153,0.07);
+  animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.done-title{
+  font-size:22px;
+  font-weight:800;
+  color:#f1f5f9;
+  margin-bottom:12px;
+  letter-spacing:-.4px;
+}
+.done-sub{
+  font-size:14px;
+  color:#64748b;
+  line-height:1.8;
+  max-width:300px;
+}
+
+/* ── ERROR BOX ───────────────────────────────────── */
+.error-box{
+  background:rgba(248,113,113,0.08);
+  border:1px solid rgba(248,113,113,0.25);
+  border-radius:12px;
+  padding:16px 20px;
+  margin:0 20px 16px;
+  font-size:13px;
+  color:#fca5a5;
+  text-align:center;
+  line-height:1.6;
+  display:none;
+  flex-shrink:0;
+}
+.error-box.visible{display:block}
+</style>
+</head>
+<body>
+
+<!-- START OVERLAY -->
+<div class="overlay" id="start-overlay">
+  <div class="start-brand">{{ company }}</div>
+  <div class="start-avatar">🎙️</div>
+  <div class="start-title">Voice Interview</div>
+  <div class="start-name">{{ first_name }} ji</div>
+  <div class="start-desc">Yeh interview lagbhag 10 minute ka hai. Hindi ya English mein jawab de sakte hain. Koi tension nahi — bas naturally boliye jaise dost se baat kar rahe ho.</div>
+  <button class="start-btn" onclick="startInterview()">Interview Shuru Karein →</button>
+</div>
+
+<!-- DONE OVERLAY -->
+<div class="overlay hidden" id="done-overlay">
+  <div class="done-ring">
+    <span style="font-size:44px">✅</span>
+  </div>
+  <div class="done-title">Bahut shukriya {{ first_name }} ji! 🙏</div>
+  <div class="done-sub">Aapka interview complete hua. HR team 24-48 ghante mein sampark karegi. Hum aapke jawab review karenge aur jaldi update denge.</div>
+</div>
+
+<div class="header">
+  <div class="header-info">
+    <div class="header-title">{{ company }} — Voice Interview</div>
+    <div class="header-sub">{{ candidate_name }}</div>
+  </div>
+  <div class="progress" id="progress-text">Question 0 / 8</div>
+</div>
+
+<div class="circle-wrap">
+  <div class="circle circle-idle" id="circle">
+    <div class="circle-inner">
+      <div class="circle-icon" id="circle-icon">🎙️</div>
+    </div>
+  </div>
+  <div class="status-text" id="status-text">Interview shuru karne ke liye button dabayein</div>
+  <div class="question-card" id="question-card">
+    <div class="question-num" id="question-num">Question 1</div>
+    <div id="question-text"></div>
+  </div>
+</div>
+
+<div class="error-box" id="error-box"></div>
+
+<div class="mic-wrap">
+  <button class="mic-btn" id="mic-btn" onclick="stopRecording()">
+    <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2m7 9v4m-4 0h8"/></svg>
+  </button>
+</div>
+
+<script>
+var SESSION_ID = "{{ session_id }}";
+var QUESTIONS = [];
+var currentQ = 0;
+var mediaRecorder = null;
+var audioChunks = [];
+var recordingTimer = null;
+var stream = null;
+var synth = window.speechSynthesis;
+var voices = [];
+
+function setCircle(state) {
+  var c = document.getElementById('circle');
+  c.className = 'circle circle-' + state;
+}
+
+function setStatus(text) {
+  document.getElementById('status-text').textContent = text;
+}
+
+function setProgress(n, total) {
+  document.getElementById('progress-text').textContent = 'Question ' + n + ' / ' + total;
+}
+
+function showQuestion(text, num) {
+  var card = document.getElementById('question-card');
+  document.getElementById('question-num').textContent = 'Question ' + (num + 1);
+  document.getElementById('question-text').textContent = text;
+  card.classList.add('visible');
+}
+
+function showMic(show) {
+  var btn = document.getElementById('mic-btn');
+  if (show) btn.classList.add('visible'); else btn.classList.remove('visible');
+}
+
+function showError(msg) {
+  var box = document.getElementById('error-box');
+  box.textContent = msg;
+  box.classList.add('visible');
+}
+
+function loadVoices() {
+  voices = synth.getVoices();
+}
+synth.onvoiceschanged = loadVoices;
+loadVoices();
+
+function getBestVoice() {
+  var v = voices;
+  var hi = v.find(function(x){ return x.lang === 'hi-IN'; });
+  if (hi) return hi;
+  var enIn = v.find(function(x){ return x.lang === 'en-IN'; });
+  if (enIn) return enIn;
+  var en = v.find(function(x){ return x.lang.startsWith('en'); });
+  return en || (v.length > 0 ? v[0] : null);
+}
+
+function speak(text, onEnd) {
+  synth.cancel();
+  setCircle('speaking');
+  setStatus('Priya bol rahi hai...');
+  var utt = new SpeechSynthesisUtterance(text);
+  var voice = getBestVoice();
+  if (voice) utt.voice = voice;
+  utt.rate = 0.85;
+  utt.pitch = 1.1;
+  utt.onend = function() {
+    if (onEnd) onEnd();
+  };
+  utt.onerror = function() {
+    if (onEnd) onEnd();
+  };
+  synth.speak(utt);
+}
+
+async function fetchQuestions() {
+  var r = await fetch('/interview/' + SESSION_ID + '/questions');
+  var data = await r.json();
+  QUESTIONS = data.questions || [];
+}
+
+async function startInterview() {
+  document.getElementById('start-overlay').classList.add('hidden');
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio: true});
+  } catch(e) {
+    document.getElementById('start-overlay').classList.remove('hidden');
+    showError('Mic ki permission chahiye — browser settings mein allow karein aur page reload karein.');
+    return;
+  }
+  await fetchQuestions();
+  askQuestion(0);
+}
+
+function askQuestion(idx) {
+  if (idx >= QUESTIONS.length) {
+    showDone();
+    return;
+  }
+  currentQ = idx;
+  setProgress(idx + 1, QUESTIONS.length);
+  showQuestion(QUESTIONS[idx], idx);
+  speak(QUESTIONS[idx], function() {
+    startRecording();
+  });
+}
+
+function startRecording() {
+  if (!stream) return;
+  audioChunks = [];
+  var options = {mimeType: 'audio/webm'};
+  try {
+    mediaRecorder = new MediaRecorder(stream, options);
+  } catch(e) {
+    try {
+      mediaRecorder = new MediaRecorder(stream);
+    } catch(e2) {
+      setStatus('Recording not supported on this browser.');
+      return;
+    }
+  }
+  mediaRecorder.ondataavailable = function(e) {
+    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+  };
+  mediaRecorder.onstop = uploadAnswer;
+  mediaRecorder.start(250);
+
+  setCircle('recording');
+  setStatus('Ab aap boliye...');
+  showMic(true);
+
+  // Safety limit: auto-stop at 60 seconds
+  recordingTimer = setTimeout(function() {
+    stopRecording();
+  }, 60000);
+}
+
+function stopRecording() {
+  if (recordingTimer) { clearTimeout(recordingTimer); recordingTimer = null; }
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+  }
+  showMic(false);
+  setCircle('thinking');
+  setStatus('Soch rahi hoon...');
+}
+
+async function uploadAnswer() {
+  var mimeType = (mediaRecorder && mediaRecorder.mimeType) ? mediaRecorder.mimeType : 'audio/webm';
+  var blob = new Blob(audioChunks, {type: mimeType});
+
+  // If the blob is suspiciously small it's silence / mic not working — notify the user
+  if (blob.size < 2000) {
+    setStatus('Aawaz nahi aayi — please mic check karein aur dobara try karein.');
+    setCircle('idle');
+    showMic(true);
+    return;
+  }
+
+  var formData = new FormData();
+  formData.append('audio', blob, 'answer.webm');
+  formData.append('question_index', currentQ);
+
+  try {
+    var r = await fetch('/interview/' + SESSION_ID + '/answer', {
+      method: 'POST',
+      body: formData,
+    });
+    var data = await r.json();
+    if (data.next_question) {
+      var nextIdx = data.question_index;
+      askQuestion(nextIdx);
+    } else {
+      showDone();
+    }
+  } catch(e) {
+    setStatus('Kuch problem aayi — dobara try karein.');
+    setCircle('idle');
+    showMic(true);
+  }
+}
+
+function showDone() {
+  synth.cancel();
+  if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); }
+  document.getElementById('done-overlay').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

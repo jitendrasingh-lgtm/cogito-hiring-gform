@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Cogito Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#030712;color:#f1f5f9;min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:230px;min-width:230px;background:#0f172a;min-height:100vh;
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;
+  border-right:1px solid rgba(148,163,184,0.08);
+}
+
+.sb-brand{
+  padding:0;border-bottom:1px solid rgba(148,163,184,0.08);
+  background:linear-gradient(135deg,#1e1b4b 0%,#1e293b 100%);
+}
+.sb-brand-inner{display:flex;align-items:center;gap:11px;padding:20px 18px 18px}
+.sb-icon{
+  width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#818cf8);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(99,102,241,0.4);
+}
+.sb-title{color:#f1f5f9;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.sb-sub{color:#475569;font-size:11px;margin-top:1px}
+
+.sb-nav{flex:1;padding:10px 10px}
+.sb-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+  color:#64748b;font-size:13px;font-weight:500;text-decoration:none;
+  transition:all .15s;margin-bottom:1px;
+}
+.sb-item:hover{background:rgba(148,163,184,0.06);color:#94a3b8}
+.sb-item.active{
+  background:rgba(99,102,241,0.12);color:#818cf8;font-weight:600;
+  border:1px solid rgba(99,102,241,0.15);
+}
+.sb-item svg{flex-shrink:0;opacity:.7;transition:opacity .15s}
+.sb-item:hover svg{opacity:1}
+.sb-item.active svg{opacity:1}
+.sb-divider{height:1px;background:rgba(148,163,184,0.06);margin:8px 4px}
+
+.sb-bottom{padding:10px 10px 16px;border-top:1px solid rgba(148,163,184,0.06)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px;border-radius:8px;background:rgba(148,163,184,0.04)}
+.sb-avatar{
+  width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#818cf8);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.sb-uname{color:#e2e8f0;font-size:13px;font-weight:600}
+.sb-role{color:#475569;font-size:11px;margin-top:1px}
+.sb-signout{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+  color:#475569;font-size:13px;text-decoration:none;transition:all .15s;margin-top:4px;
+}
+.sb-signout:hover{background:rgba(248,113,113,0.08);color:#f87171}
+.sb-signout svg{flex-shrink:0;opacity:.7}
+.sb-signout:hover svg{opacity:1}
+
+/* ── MAIN ── */
+.main{margin-left:230px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+.topbar{
+  background:#0f172a;border-bottom:1px solid rgba(148,163,184,0.08);
+  padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-title{font-size:16px;font-weight:700;color:#f1f5f9;letter-spacing:-.2px}
+.admin-badge{
+  background:rgba(99,102,241,0.15);color:#818cf8;
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;
+  border:1px solid rgba(99,102,241,0.2);
+}
+.btn-new{
+  background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;border:none;
+  padding:9px 18px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:all .18s;
+  font-family:'Inter',system-ui,sans-serif;box-shadow:0 4px 12px rgba(99,102,241,0.3);
+}
+.btn-new:hover{background:linear-gradient(135deg,#4f46e5,#6366f1);transform:translateY(-1px);box-shadow:0 6px 18px rgba(99,102,241,0.4)}
+.btn-new:active{transform:translateY(0)}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px 28px 0}
+.stat-card{
+  background:#111827;border-radius:14px;padding:18px 20px;
+  border:1px solid rgba(148,163,184,0.08);display:flex;align-items:center;gap:14px;
+  transition:border-color .15s;backdrop-filter:blur(8px);
+}
+.stat-card:hover{border-color:rgba(148,163,184,0.18)}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.si-blue{background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.15)}
+.si-green{background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.15)}
+.si-purple{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.15)}
+.si-indigo{background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.15)}
+.stat-num{font-size:28px;font-weight:800;color:#f1f5f9;line-height:1;letter-spacing:-.5px}
+.stat-lbl{font-size:12px;color:#64748b;margin-top:3px;font-weight:500}
+
+/* ── CONTENT ── */
+.content{padding:22px 28px 48px}
+
+/* ── BANNERS ── */
+.banner{
+  border-radius:12px;padding:13px 18px;margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;
+}
+.banner-ok{
+  background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);color:#34d399;
+}
+.banner-err{
+  background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);color:#f87171;
+}
+
+/* ── SECTION ── */
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;margin-top:8px}
+.section-title{font-size:15px;font-weight:700;color:#f1f5f9;letter-spacing:-.2px}
+.section-count{
+  font-size:12px;color:#64748b;background:#1e293b;
+  padding:2px 9px;border-radius:20px;margin-left:8px;font-weight:600;
+  border:1px solid rgba(148,163,184,0.08);
+}
+
+/* ── USER TABLE ── */
+.user-table-wrap{
+  background:#111827;border-radius:14px;
+  border:1px solid rgba(148,163,184,0.08);overflow:hidden;
+}
+table{width:100%;border-collapse:collapse}
+thead{background:#0f172a;border-bottom:1px solid rgba(148,163,184,0.08)}
+th{
+  font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;
+  letter-spacing:.6px;padding:13px 16px;text-align:left;
+}
+td{
+  padding:14px 16px;font-size:13px;color:#e2e8f0;
+  border-bottom:1px solid rgba(148,163,184,0.05);vertical-align:middle;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(148,163,184,0.03)}
+
+.user-name-cell{display:flex;align-items:center;gap:10px}
+.user-av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.av-admin{background:linear-gradient(135deg,#6366f1,#818cf8)}
+.av-hr{background:linear-gradient(135deg,#059669,#34d399)}
+.user-fullname{font-weight:600;color:#f1f5f9}
+.user-email{font-size:11px;color:#475569;margin-top:2px}
+
+.role-pill{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block;letter-spacing:.2px}
+.rp-admin{background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.2)}
+.rp-hr{background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+
+.status-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%}
+.dot-on{background:#34d399;box-shadow:0 0 6px rgba(52,211,153,0.5)}
+.dot-off{background:#334155}
+.st-active{color:#34d399}
+.st-inactive{color:#475569}
+
+.action-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.abtn{
+  font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px;
+  cursor:pointer;transition:all .12s;background:transparent;white-space:nowrap;
+  font-family:'Inter',system-ui,sans-serif;
+}
+.abtn-edit{border:1px solid rgba(148,163,184,0.12);color:#64748b}
+.abtn-edit:hover{background:rgba(148,163,184,0.08);color:#94a3b8;border-color:rgba(148,163,184,0.2)}
+.abtn-pw{border:1px solid rgba(56,189,248,0.2);color:#38bdf8}
+.abtn-pw:hover{background:rgba(56,189,248,0.08)}
+.abtn-toggle-on{border:1px solid rgba(248,113,113,0.2);color:#f87171}
+.abtn-toggle-on:hover{background:rgba(248,113,113,0.08)}
+.abtn-toggle-off{border:1px solid rgba(52,211,153,0.2);color:#34d399}
+.abtn-toggle-off:hover{background:rgba(52,211,153,0.08)}
+.abtn-del{border:1px solid rgba(248,113,113,0.2);color:#f87171}
+.abtn-del:hover{background:rgba(248,113,113,0.08)}
+
+.empty-row td{
+  text-align:center;padding:48px;color:#475569;font-style:italic;
+}
+
+/* ── MODAL ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(4px);
+}
+.overlay.open{display:flex}
+.modal{
+  background:#111827;border-radius:18px;padding:28px 32px;width:100%;max-width:480px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.6),0 0 0 1px rgba(148,163,184,0.08);
+  max-height:90vh;overflow-y:auto;border:1px solid rgba(148,163,184,0.1);
+}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:17px;font-weight:800;color:#f1f5f9;letter-spacing:-.2px}
+.modal-x{
+  width:30px;height:30px;background:#1e293b;border:1px solid rgba(148,163,184,0.1);
+  border-radius:8px;cursor:pointer;font-size:17px;color:#64748b;
+  display:flex;align-items:center;justify-content:center;transition:all .12s;
+}
+.modal-x:hover{background:#334155;color:#f1f5f9}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg-full{grid-column:1/-1}
+.fg label{
+  display:block;font-size:11px;font-weight:700;color:#64748b;
+  text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;
+}
+.fg input,.fg select{
+  width:100%;padding:10px 13px;border:1.5px solid rgba(148,163,184,0.1);border-radius:9px;
+  font-size:14px;color:#f1f5f9;background:#1e293b;transition:all .15s;
+  font-family:'Inter',system-ui,sans-serif;
+}
+.fg input:focus,.fg select:focus{
+  outline:none;border-color:#818cf8;background:#1e293b;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.12);
+}
+.fg input::placeholder{color:#334155}
+.fg select option{background:#1e293b;color:#f1f5f9}
+
+.modal-btns{display:flex;gap:8px;margin-top:22px}
+.btn-cancel{
+  padding:10px 20px;background:#1e293b;color:#94a3b8;
+  border:1px solid rgba(148,163,184,0.1);border-radius:9px;
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .12s;
+  font-family:'Inter',system-ui,sans-serif;
+}
+.btn-cancel:hover{background:#334155;color:#f1f5f9}
+.btn-ok{
+  flex:1;padding:10px;color:#fff;border:none;border-radius:9px;
+  font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;
+  font-family:'Inter',system-ui,sans-serif;
+}
+.btn-ok.green{background:linear-gradient(135deg,#6366f1,#818cf8);box-shadow:0 4px 12px rgba(99,102,241,0.3)}
+.btn-ok.green:hover{background:linear-gradient(135deg,#4f46e5,#6366f1)}
+.btn-ok.dark{background:linear-gradient(135deg,#334155,#475569)}
+.btn-ok.dark:hover{background:linear-gradient(135deg,#475569,#64748b)}
+.btn-ok.red{background:linear-gradient(135deg,#dc2626,#f87171);box-shadow:0 4px 12px rgba(248,113,113,0.25)}
+.btn-ok.red:hover{background:linear-gradient(135deg,#b91c1c,#dc2626)}
+.btn-ok.blue{background:linear-gradient(135deg,#0ea5e9,#38bdf8);box-shadow:0 4px 12px rgba(56,189,248,0.25)}
+.btn-ok.blue:hover{background:linear-gradient(135deg,#0284c7,#0ea5e9)}
+
+.confirm-msg{font-size:14px;color:#94a3b8;margin-bottom:22px;line-height:1.65}
+.confirm-name{font-weight:700;color:#f1f5f9}
+
+.pw-note{font-size:11px;color:#475569;margin-top:6px}
+.required-note{font-size:11px;color:#64748b;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-inner">
+      <div class="sb-icon">CT</div>
+      <div>
+        <div class="sb-title">Cogito Tech</div>
+        <div class="sb-sub">Admin Panel</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <a href="/admin" class="sb-item active">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      Team Management
+    </a>
+    <div class="sb-divider"></div>
+    <a href="/hr" class="sb-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      HR Dashboard
+    </a>
+    <a href="/hr/test-email?to=" class="sb-item" target="_blank">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Test Email
+    </a>
+    <a href="/docs" class="sb-item" target="_blank">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      API Docs
+    </a>
+  </nav>
+
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">{{ user[0]|upper if user else 'A' }}</div>
+      <div>
+        <div class="sb-uname">{{ user }}</div>
+        <div class="sb-role">Administrator</div>
+      </div>
+    </div>
+    <a href="/logout" class="sb-signout">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </a>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Admin Panel</div>
+      <span class="admin-badge">Administrator</span>
+    </div>
+    <button class="btn-new" onclick="openM('create-user-modal')">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m8-8H4"/></svg>
+      Add HR Member
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon si-indigo">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="2"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">{{ total_hr_users }}</div>
+        <div class="stat-lbl">HR Members</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-blue">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#38bdf8" stroke-width="2"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">{{ total_openings }}</div>
+        <div class="stat-lbl">Openings</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-green">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#34d399" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">{{ total_candidates }}</div>
+        <div class="stat-lbl">Candidates</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-purple">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#a78bfa" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">{{ total_hired }}</div>
+        <div class="stat-lbl">Hired</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    {% if created %}
+    <div class="banner banner-ok">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      HR member created successfully.
+    </div>
+    {% endif %}
+
+    {% if error == 'username_taken' %}
+    <div class="banner banner-err">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Username already taken. Please choose a different username.
+    </div>
+    {% elif error == 'last_admin' %}
+    <div class="banner banner-err">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Cannot delete — at least one active admin must remain.
+    </div>
+    {% elif error == 'self_delete' %}
+    <div class="banner banner-err">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      You cannot delete your own account.
+    </div>
+    {% elif error == 'short_password' %}
+    <div class="banner banner-err">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Password must be at least 6 characters.
+    </div>
+    {% endif %}
+
+    <div class="section-hdr">
+      <div>
+        <span class="section-title">Team Members</span>
+        <span class="section-count">{{ users|length }}</span>
+      </div>
+    </div>
+
+    <div class="user-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if users %}
+            {% for u in users %}
+            <tr>
+              <td>
+                <div class="user-name-cell">
+                  <div class="user-av {% if u.role == 'admin' %}av-admin{% else %}av-hr{% endif %}">
+                    {{ u.full_name[0]|upper if u.full_name else u.username[0]|upper }}
+                  </div>
+                  <div>
+                    <div class="user-fullname">{{ u.full_name }}</div>
+                    {% if u.email %}<div class="user-email">{{ u.email }}</div>{% endif %}
+                  </div>
+                </div>
+              </td>
+              <td style="font-family:monospace;font-size:13px;color:#64748b">{{ u.username }}</td>
+              <td>
+                <span class="role-pill {% if u.role == 'admin' %}rp-admin{% else %}rp-hr{% endif %}">
+                  {{ u.role|upper }}
+                </span>
+              </td>
+              <td>
+                {% if u.is_active %}
+                  <span class="status-dot st-active"><span class="dot dot-on"></span>Active</span>
+                {% else %}
+                  <span class="status-dot st-inactive"><span class="dot dot-off"></span>Inactive</span>
+                {% endif %}
+              </td>
+              <td style="color:#475569;font-size:12px">{{ u.created_at[:10] if u.created_at else '—' }}</td>
+              <td>
+                <div class="action-btns">
+                  <button class="abtn abtn-pw" onclick="openPwModal({{ u.id }}, '{{ u.username|e }}')">
+                    Reset PW
+                  </button>
+                  {% if u.username != user %}
+                    {% if u.is_active %}
+                    <form method="POST" action="/admin/users/{{ u.id }}/toggle" style="display:inline">
+                      <button type="submit" class="abtn abtn-toggle-on">Disable</button>
+                    </form>
+                    {% else %}
+                    <form method="POST" action="/admin/users/{{ u.id }}/toggle" style="display:inline">
+                      <button type="submit" class="abtn abtn-toggle-off">Enable</button>
+                    </form>
+                    {% endif %}
+                    {% if u.role != 'admin' or (users|selectattr('role','eq','admin')|list|length > 1) %}
+                    <button class="abtn abtn-del" onclick="openDeleteModal({{ u.id }}, '{{ u.full_name|e }}')">Delete</button>
+                    {% endif %}
+                  {% else %}
+                  <span style="font-size:11px;color:#334155">(you)</span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+          <tr class="empty-row">
+            <td colspan="6">No team members yet. Add your first HR member above.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- CREATE USER MODAL -->
+<div class="overlay" id="create-user-modal" onclick="if(event.target===this)closeM('create-user-modal')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Add HR Member</div>
+      <button class="modal-x" onclick="closeM('create-user-modal')">×</button>
+    </div>
+    <p class="required-note">Fields marked <span style="color:#f87171">*</span> are required.</p>
+    <form method="POST" action="/admin/users/create" onsubmit="return submitOnce(this)">
+      <div class="fgrid">
+        <div class="fg fg-full">
+          <label>Full Name <span style="color:#f87171">*</span></label>
+          <input type="text" name="full_name" placeholder="e.g. Priya Sharma" required
+                 pattern="[A-Za-z\s\.\-']+" title="Name should only contain letters, spaces, hyphens, apostrophes">
+        </div>
+        <div class="fg">
+          <label>Username <span style="color:#f87171">*</span></label>
+          <input type="text" name="username" placeholder="e.g. priya.hr" required
+                 pattern="[A-Za-z0-9_\.\-]+" title="Username: letters, numbers, dots, underscores only">
+        </div>
+        <div class="fg">
+          <label>Role</label>
+          <select name="role">
+            <option value="hr" selected>HR Staff</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <div class="fg fg-full">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="priya@company.com">
+        </div>
+        <div class="fg fg-full">
+          <label>Password <span style="color:#f87171">*</span></label>
+          <input type="password" name="password" placeholder="Minimum 6 characters" minlength="6" required>
+          <div class="pw-note">The member will use this to sign in. Ask them to change it after first login.</div>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closeM('create-user-modal')">Cancel</button>
+        <button type="submit" class="btn-ok green">Create Member</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- RESET PASSWORD MODAL -->
+<div class="overlay" id="pw-modal" onclick="if(event.target===this)closeM('pw-modal')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Reset Password</div>
+      <button class="modal-x" onclick="closeM('pw-modal')">×</button>
+    </div>
+    <p class="confirm-msg">Reset password for <span class="confirm-name" id="pw-username"></span>.</p>
+    <form method="POST" id="pw-form" onsubmit="return submitOnce(this)">
+      <div class="fgrid">
+        <div class="fg fg-full">
+          <label>New Password <span style="color:#f87171">*</span></label>
+          <input type="password" name="new_password" placeholder="Minimum 6 characters" minlength="6" required>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closeM('pw-modal')">Cancel</button>
+        <button type="submit" class="btn-ok blue">Set New Password</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="overlay" id="delete-modal" onclick="if(event.target===this)closeM('delete-modal')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Delete Member</div>
+      <button class="modal-x" onclick="closeM('delete-modal')">×</button>
+    </div>
+    <p class="confirm-msg">Are you sure you want to permanently delete <span class="confirm-name" id="del-name"></span>? This action cannot be undone.</p>
+    <form method="POST" id="delete-form" onsubmit="return submitOnce(this)">
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closeM('delete-modal')">Cancel</button>
+        <button type="submit" class="btn-ok red">Delete Member</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+
+function openPwModal(userId, username) {
+  document.getElementById('pw-username').textContent = '"' + username + '"';
+  document.getElementById('pw-form').action = '/admin/users/' + userId + '/password';
+  var btn = document.getElementById('pw-form').querySelector('button[type=submit]');
+  if(btn){ btn._submitted = false; btn.disabled = false; btn.style.opacity = ''; }
+  openM('pw-modal');
+}
+
+function openDeleteModal(userId, name) {
+  document.getElementById('del-name').textContent = '"' + name + '"';
+  document.getElementById('delete-form').action = '/admin/users/' + userId + '/delete';
+  var btn = document.getElementById('delete-form').querySelector('button[type=submit]');
+  if(btn){ btn._submitted = false; btn.disabled = false; btn.style.opacity = ''; }
+  openM('delete-modal');
+}
+
+function submitOnce(form) {
+  var btn = form.querySelector('button[type=submit]');
+  if (btn._submitted) return false;
+  btn._submitted = true;
+  btn.disabled = true;
+  btn.style.opacity = '0.65';
+  btn.textContent = 'Processing…';
+  return true;
+}
+</script>
+</body>
+</html>

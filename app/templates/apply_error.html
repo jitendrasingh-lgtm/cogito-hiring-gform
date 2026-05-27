@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Error — Cogito Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#030712;
+  color:#f1f5f9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:24px 16px;
+}
+
+.card{
+  background:#111827;
+  border:1px solid rgba(148,163,184,0.08);
+  border-radius:24px;
+  padding:52px 40px;
+  text-align:center;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 8px 40px rgba(0,0,0,.45);
+  animation:fadeSlideUp .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── ICON ──────────────────────────────────────── */
+.icon-wrap{
+  width:76px;
+  height:76px;
+  background:rgba(248,113,113,0.08);
+  border:2px solid rgba(248,113,113,0.2);
+  border-radius:50%;
+  margin:0 auto 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:iconShake .6s cubic-bezier(.36,.07,.19,.97) .2s both;
+}
+
+@keyframes iconShake{
+  0%  {transform:scale(0.5);opacity:0}
+  50% {transform:scale(1.08) rotate(-4deg)}
+  65% {transform:scale(1) rotate(3deg)}
+  80% {transform:scale(1) rotate(-2deg)}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+
+/* ── HEADINGS ──────────────────────────────────── */
+h1{
+  font-size:21px;
+  font-weight:800;
+  color:#f1f5f9;
+  margin-bottom:14px;
+  letter-spacing:-.4px;
+  animation:fadeIn .4s ease .35s both;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BODY TEXT ─────────────────────────────────── */
+p{
+  font-size:14px;
+  color:#64748b;
+  line-height:1.8;
+  animation:fadeIn .4s ease .45s both;
+}
+
+/* ── CONTACT NOTE ──────────────────────────────── */
+.contact-note{
+  margin-top:28px;
+  padding:16px 20px;
+  background:#0f172a;
+  border:1px solid rgba(148,163,184,0.07);
+  border-radius:12px;
+  font-size:12px;
+  color:#475569;
+  line-height:1.6;
+  animation:fadeIn .4s ease .55s both;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon-wrap">
+    <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#f87171" stroke-width="2">
+      <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+    </svg>
+  </div>
+  <h1>Unable to Process</h1>
+  <p>{{ message }}</p>
+  <div class="contact-note">
+    If you believe this is an error, please contact our HR team directly.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[build]
+builder = "dockerfile"
+
+[deploy]
+startCommand = "sh -c 'uvicorn app.main:app --host 0.0.0.0 --port $PORT'"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+healthcheckPath = "/healthz"
+healthcheckTimeout = 60
+
+[[crons]]
+schedule = "0 * * * *"
+command = "curl -s -X POST https://$RAILWAY_PUBLIC_DOMAIN/internal/send-due-messages -H 'X-Internal-Key: $INTERNAL_API_KEY' || true"

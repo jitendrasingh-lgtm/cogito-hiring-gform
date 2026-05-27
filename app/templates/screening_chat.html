@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{{ company }} — Screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#030712;
+  color:#f1f5f9;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  max-width:480px;
+  margin:0 auto;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+.header{
+  background:#0f172a;
+  border-bottom:1px solid rgba(148,163,184,0.08);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-left{display:flex;flex-direction:column;gap:2px}
+.header-title{color:#f1f5f9;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.header-sub{color:#818cf8;font-size:12px;font-weight:500}
+
+.lang-btn{
+  background:rgba(129,140,248,0.12);
+  border:1px solid rgba(129,140,248,0.2);
+  color:#818cf8;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  font-family:inherit;
+  cursor:pointer;
+  transition:background .2s, border-color .2s;
+  white-space:nowrap;
+}
+.lang-btn:hover{
+  background:rgba(129,140,248,0.22);
+  border-color:rgba(129,140,248,0.4);
+}
+
+/* ── PASS / FAIL CARDS ───────────────────────────── */
+.result-card{
+  margin:24px 16px;
+  border-radius:20px;
+  padding:28px 24px;
+  text-align:center;
+  animation:fadeSlideUp .4s ease both;
+}
+
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.pass-card{
+  background:rgba(52,211,153,0.08);
+  border:1.5px solid rgba(52,211,153,0.25);
+}
+.fail-card{
+  background:rgba(248,113,113,0.08);
+  border:1.5px solid rgba(248,113,113,0.2);
+}
+
+.result-icon{font-size:48px;margin-bottom:14px;display:block}
+
+.pass-card h2{
+  color:#34d399;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:10px;
+  letter-spacing:-.3px;
+}
+.fail-card h2{
+  color:#f87171;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:10px;
+  letter-spacing:-.3px;
+}
+.pass-card p,.fail-card p{
+  color:#94a3b8;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.interview-btn{
+  display:inline-block;
+  margin-top:22px;
+  background:linear-gradient(135deg,#6366f1,#818cf8);
+  color:#fff;
+  padding:14px 32px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:700;
+  font-family:inherit;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  letter-spacing:-.1px;
+  box-shadow:0 4px 20px rgba(99,102,241,0.35);
+  transition:box-shadow .2s, transform .15s;
+}
+.interview-btn:hover{
+  box-shadow:0 6px 28px rgba(99,102,241,0.5);
+  transform:translateY(-1px);
+}
+.interview-btn:active{transform:translateY(0)}
+
+/* ── CHAT AREA ───────────────────────────────────── */
+.chat-area{
+  flex:1;
+  overflow-y:auto;
+  padding:16px 12px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(148,163,184,0.15) transparent;
+}
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-track{background:transparent}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.15);border-radius:4px}
+
+/* ── MESSAGES ────────────────────────────────────── */
+.msg{max-width:84%;word-break:break-word;line-height:1.5}
+.msg-ai{align-self:flex-start}
+.msg-user{align-self:flex-end}
+
+.bubble{
+  padding:10px 14px;
+  border-radius:18px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.bubble-ai{
+  background:#111827;
+  color:#e2e8f0;
+  border:1px solid rgba(148,163,184,0.1);
+  border-bottom-left-radius:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+.bubble-user{
+  background:#1e293b;
+  color:#f1f5f9;
+  border:1px solid rgba(129,140,248,0.18);
+  border-bottom-right-radius:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+.msg-time{
+  font-size:10px;
+  color:#475569;
+  margin-top:4px;
+  padding:0 4px;
+}
+.msg-ai .msg-time{text-align:left}
+.msg-user .msg-time{text-align:right}
+
+/* ── TYPING INDICATOR ────────────────────────────── */
+.typing{
+  align-self:flex-start;
+  background:#111827;
+  border:1px solid rgba(148,163,184,0.1);
+  border-radius:18px;
+  border-bottom-left-radius:4px;
+  padding:13px 18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+  display:none;
+}
+.typing.show{
+  display:inline-flex;
+  gap:5px;
+  align-items:center;
+}
+.dot{
+  width:7px;
+  height:7px;
+  background:#475569;
+  border-radius:50%;
+  animation:bounce 1.3s ease-in-out infinite;
+}
+.dot:nth-child(1){animation-delay:0s}
+.dot:nth-child(2){animation-delay:.18s}
+.dot:nth-child(3){animation-delay:.36s}
+
+@keyframes bounce{
+  0%,60%,100%{transform:translateY(0);background:#475569}
+  30%{transform:translateY(-6px);background:#818cf8}
+}
+
+/* ── INPUT BAR ───────────────────────────────────── */
+.input-bar{
+  background:#0f172a;
+  border-top:1px solid rgba(148,163,184,0.08);
+  padding:10px 12px;
+  display:flex;
+  gap:8px;
+  align-items:flex-end;
+  flex-shrink:0;
+}
+
+.input-bar textarea{
+  flex:1;
+  background:#111827;
+  border:1.5px solid rgba(148,163,184,0.12);
+  border-radius:22px;
+  padding:10px 16px;
+  font-size:14px;
+  font-family:inherit;
+  color:#f1f5f9;
+  resize:none;
+  min-height:42px;
+  max-height:120px;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  line-height:1.5;
+}
+.input-bar textarea::placeholder{color:#475569}
+.input-bar textarea:focus{
+  border-color:rgba(129,140,248,0.4);
+  box-shadow:0 0 0 3px rgba(129,140,248,0.08);
+}
+
+.send-btn{
+  width:42px;
+  height:42px;
+  background:linear-gradient(135deg,#6366f1,#818cf8);
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:box-shadow .2s, transform .15s, background .2s;
+  box-shadow:0 2px 12px rgba(99,102,241,0.35);
+}
+.send-btn:hover{
+  box-shadow:0 4px 18px rgba(99,102,241,0.5);
+  transform:translateY(-1px);
+}
+.send-btn:active{transform:scale(.95)}
+.send-btn:disabled{
+  background:#1e293b;
+  box-shadow:none;
+  cursor:not-allowed;
+  transform:none;
+}
+.send-btn svg{width:18px;height:18px;fill:#fff}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-title">{{ company }}</div>
+    <div class="header-sub">Namaste, {{ first_name }} ji</div>
+  </div>
+  <form method="POST" action="/screen/{{ candidate_id }}/language" style="margin:0">
+    <button class="lang-btn" type="submit">
+      {% if session and session.language == 'hi' %}🇬🇧 English{% else %}🇮🇳 Hindi{% endif %}
+    </button>
+  </form>
+</div>
+
+{% if status == 'passed' %}
+<div class="result-card pass-card">
+  <span class="result-icon">🎉</span>
+  <h2>Aap pass ho gaye!</h2>
+  <p>Bahut badhiya! Aapki screening complete ho gayi. Ab ek short voice interview hai — sirf 10 minute ka. Koi tension nahi!</p>
+  {% if interview_link %}
+  <a href="{{ interview_link }}" class="interview-btn">Start Voice Interview →</a>
+  {% endif %}
+</div>
+{% elif status == 'failed' %}
+<div class="result-card fail-card">
+  <span class="result-icon">🙏</span>
+  <h2>Shukriya, {{ first_name }} ji</h2>
+  <p>Aapka screening complete hua. Hum aapke jawab review karenge aur agar koi suitable opening aaye toh zaroor sampark karenge. Future mein best of luck!</p>
+</div>
+{% else %}
+<div class="chat-area" id="chat-area">
+  {% for msg in conversation %}
+  <div class="msg {% if msg.role == 'assistant' %}msg-ai{% else %}msg-user{% endif %}">
+    <div class="bubble {% if msg.role == 'assistant' %}bubble-ai{% else %}bubble-user{% endif %}">{{ msg.content }}</div>
+    {% if msg.ts %}
+    <div class="msg-time">{{ msg.ts[11:16] }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="typing" id="typing">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+
+<div class="input-bar" id="input-bar">
+  <textarea id="msg-input" placeholder="Yahan likhen..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+  <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send">
+    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+  </button>
+</div>
+{% endif %}
+
+<script>
+var CANDIDATE_ID = "{{ candidate_id }}";
+var SESSION_STATUS = "{{ status }}";
+var chatArea = document.getElementById('chat-area');
+var typingEl = document.getElementById('typing');
+
+function scrollBottom() {
+  if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function addMessage(text, role) {
+  var d = document.createElement('div');
+  d.className = 'msg ' + (role === 'assistant' ? 'msg-ai' : 'msg-user');
+  var now = new Date();
+  var ts = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  d.innerHTML = '<div class="bubble ' + (role === 'assistant' ? 'bubble-ai' : 'bubble-user') + '">' +
+    text.replace(/\n/g, '<br>') + '</div><div class="msg-time">' + ts + '</div>';
+  chatArea.insertBefore(d, typingEl);
+  scrollBottom();
+}
+
+function showTyping() {
+  typingEl.classList.add('show');
+  scrollBottom();
+}
+
+function hideTyping() {
+  typingEl.classList.remove('show');
+}
+
+async function sendMessage() {
+  var input = document.getElementById('msg-input');
+  var btn = document.getElementById('send-btn');
+  var text = input.value.trim();
+  if (!text || btn.disabled) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+  input.style.height = 'auto';
+  btn.disabled = true;
+
+  showTyping();
+
+  // Artificial delay for typing feel
+  await new Promise(r => setTimeout(r, 1500));
+
+  try {
+    var resp = await fetch('/screen/' + CANDIDATE_ID + '/message', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: text})
+    });
+    var data = await resp.json();
+    hideTyping();
+    if (data.reply) addMessage(data.reply, 'assistant');
+    if (data.status === 'passed' || data.status === 'failed') {
+      setTimeout(function() { location.reload(); }, 1500);
+    }
+  } catch(e) {
+    hideTyping();
+    addMessage('Kuch technical problem aayi. Dobara try karein.', 'assistant');
+  }
+
+  btn.disabled = false;
+  input.focus();
+}
+
+// Auto-start if no conversation yet
+(function() {
+  if (SESSION_STATUS !== 'none' && SESSION_STATUS !== 'active') return;
+  var msgs = document.querySelectorAll('.msg');
+  if (msgs.length === 0) {
+    // No messages — trigger start
+    showTyping();
+    setTimeout(async function() {
+      try {
+        var resp = await fetch('/screen/' + CANDIDATE_ID + '/start', {method:'POST'});
+        var data = await resp.json();
+        hideTyping();
+        if (data.reply) addMessage(data.reply, 'assistant');
+      } catch(e) {
+        hideTyping();
+      }
+    }, 800);
+  }
+})();
+
+scrollBottom();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(python3 -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(python3 *)",
+      "Bash(pip3 install *)",
+      "Bash(curl *)",
+      "Bash(uvicorn app.main:app *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(xargs -I{} git show {} --name-only)",
+      "Read(//home/guest/.railway/**)",
+      "Read(//home/guest/.config/railway/**)",
+      "Bash(railway domain *)",
+      "Bash(npx --yes @railway/cli domain)",
+      "Bash(railway logs *)",
+      "Bash(railway status *)",
+      "Bash(npx *)",
+      "Bash(railway deployment *)",
+      "Bash(~/.railway/bin/railway up *)",
+      "Bash(~/.railway/bin/railway status *)"
+    ]
+  }
+}
